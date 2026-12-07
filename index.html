@@ -194,7 +194,7 @@ button{font:inherit;color:inherit}
       <h1>Música &amp;<br>Literatura</h1>
       <p class="sub">Discos com poemas, contos e peças de escritores brasileiros, na voz dos próprios autores e de seus intérpretes.</p>
     </div>
-    <div class="capa-num"><b id="total"></b><span>discos</span></div>
+    <div class="capa-num"><b id="total"></b><span id="total-rot">discos</span></div>
   </section>
 
   <nav class="filtros" aria-label="Filtros">
@@ -236,7 +236,7 @@ button{font:inherit;color:inherit}
 
 <footer class="rodape"><div class="wrap">
   <span>Música &amp; Literatura · Herbert Freitas · Dados: <a id="planilha" href="#">planilha da Discografia da Literatura Brasileira</a><span id="atualizado"></span></span>
-  <span class="ver" title="Versão">v1.7 · 07/12/2026</span>
+  <span class="ver" title="Versão">v1.8 · 07/12/2026</span>
 </div></footer>
 
 <script src="discos.js"></script>
@@ -438,6 +438,8 @@ function apply() {
   });
   $("#sec-main").hidden = !n;
   $("#empty").hidden = n > 0;
+  $("#total").textContent = n;
+  $("#total-rot").textContent = n === 1 ? "disco" : "discos";
   cabeInterpretes();
   $("#f-ord").value = state.ord;
   $("#f-ano").value = state.ano;
