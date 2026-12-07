@@ -13,6 +13,7 @@ outros intérpretes — site irmão do
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v1.26 | 07/12/2026 | Tela cheia mantém a escala dos formatos (7", 10" e 12") |
 | v1.25 | 07/12/2026 | Sai o título "Um livro de 1977" do box Sobre |
 | v1.24 | 07/12/2026 | Na ficha, miniaturas de capa e contracapa embaixo da capa (clique na miniatura ou na capa troca o lado); sai o texto de instrução |
 | v1.23 | 07/12/2026 | Ficha de cada disco num box, como no brstamps: dados, faixas por lado, contracapa no clique da capa, navegação Anterior/Próximo (setas e deslizar no celular), tela cheia e compartilhar; link próprio #código e página disco/<código>/ com a prévia da capa; a contracapa sai da home |

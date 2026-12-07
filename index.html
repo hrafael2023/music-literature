@@ -272,8 +272,11 @@ dialog.ficha[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-templat
 dialog.tela-disco{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--tile);color:var(--ink)}
 dialog.tela-disco[open]{display:grid;place-items:center;animation:abre .18s ease-out}
 dialog.tela-disco::backdrop{background:var(--tile)}
-dialog.tela-disco img{width:calc((100vw - 2 * max(24px,6vmin)) * .9);height:calc((100dvh - 2 * max(24px,6vmin)) * .9);object-fit:contain;filter:drop-shadow(0 10px 24px var(--sombra-hover))}
-@media (min-width:821px){dialog.tela-disco img{width:80vw;height:84dvh}}
+/* tela cheia mantém a escala dos formatos, como na grade e na ficha: 12" maior, 10" e 7" menores */
+dialog.tela-disco img{--k:1;width:calc((100vw - 2 * max(24px,6vmin)) * .9 * var(--k));height:calc((100dvh - 2 * max(24px,6vmin)) * .9 * var(--k));object-fit:contain;filter:drop-shadow(0 10px 24px var(--sombra-hover))}
+@media (min-width:821px){dialog.tela-disco img{width:calc(80vw * var(--k));height:calc(84dvh * var(--k))}}
+dialog.tela-disco img.pol-10{--k:.88}
+dialog.tela-disco img.pol-7{--k:.7}
 .tela-fechar{position:fixed;top:16px;right:16px}
 @media (max-width:820px){
   .ficha-conteudo{display:block;overflow-y:auto}
@@ -373,7 +376,7 @@ dialog.tela-disco img{width:calc((100vw - 2 * max(24px,6vmin)) * .9);height:calc
 </main>
 
 <footer class="rodape"><div class="wrap">
-  <span class="ver" title="Versão">v1.25 · 07/12/2026</span>
+  <span class="ver" title="Versão">v1.26 · 07/12/2026</span>
 </div></footer>
 
 <dialog class="sobre" id="sobre" aria-label="Sobre">
@@ -806,6 +809,7 @@ fq(".ficha-tela").addEventListener("click", () => {
   const img = telaDisco.querySelector("img");
   img.src = "capas/" + (verso ? fichaAtual.verso : fichaAtual.img);
   img.alt = `${verso ? "Contracapa" : "Capa"} de ${fichaAtual.titulo}`;
+  img.className = `pol-${parseInt(fichaAtual.fmt) || 12}`;
   telaDisco.showModal();
 });
 telaDisco.querySelector(".tela-fechar").addEventListener("click", () => telaDisco.close());
