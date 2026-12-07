@@ -235,7 +235,7 @@ button{font:inherit;color:inherit}
 
 <footer class="rodape"><div class="wrap">
   <span>Música &amp; Literatura · Herbert Freitas · Dados: <a id="planilha" href="#">planilha da Discografia da Literatura Brasileira</a><span id="atualizado"></span></span>
-  <span class="ver" title="Versão">v1.5 · 07/12/2026</span>
+  <span class="ver" title="Versão">v1.6 · 07/12/2026</span>
 </div></footer>
 
 <script src="discos.js"></script>
@@ -256,6 +256,24 @@ const juntaNomes = l => l.length > 1 ? l.slice(0, -1).join(", ") + " & " + l[l.l
 const nomeCartao = d => d.lista.length <= 3 ? esc(juntaNomes(d.lista))
   : `${esc(d.lista.slice(0, 2).join(", "))} <button type="button" class="mais-autores" data-todos="${esc(juntaNomes(d.lista))}">+ ${d.lista.length - 2} autores</button>`;
 const det = (rot, v, cls = "") => v ? `<div><dt>${rot}</dt><dd class="${cls}">${esc(v)}</dd></div>` : "";
+// intérpretes: no máximo 2 linhas; o que não cabe vira um botão "+ N intérpretes" que abre a lista toda
+const detInterp = d => {
+  const l = d.interpretes ? d.interpretes.split(" & ") : [];
+  return `<div><dt>Intérprete</dt><dd class="disco-interp">${esc(l.length ? juntaNomes(l) : "Não indicado")}</dd></div>`;
+};
+function cabeInterpretes() {
+  DISCOS.forEach(d => {
+    const dd = d.el.querySelector(".disco-interp");
+    const l = d.interpretes ? d.interpretes.split(" & ") : [];
+    if (d.el.hidden || dd.dataset.aberto || l.length < 2) return;
+    const max = parseFloat(getComputedStyle(dd).lineHeight) * 2 + 1;
+    dd.textContent = juntaNomes(l);
+    for (let k = l.length - 1; k >= 1 && dd.offsetHeight > max; k--)
+      dd.innerHTML = `${esc(l.slice(0, k).join(", "))} <button type="button" class="mais-autores" data-todos="${esc(juntaNomes(l))}">+ ${l.length - k} intérprete${l.length - k > 1 ? "s" : ""}</button>`;
+  });
+}
+let reajuste;
+addEventListener("resize", () => { cancelAnimationFrame(reajuste); reajuste = requestAnimationFrame(cabeInterpretes); });
 
 DISCOS.forEach(d => {
   const li = document.createElement("li");
@@ -265,7 +283,7 @@ DISCOS.forEach(d => {
       <div class="disco-meta"><span class="disco-ano">${d.ano || "sem data"}</span><span class="disco-fmt">${d.fmt ? fmtTxt(d.fmt) : ""}</span></div>
       <p class="disco-jog">${nomeCartao(d)}</p>
       <p class="disco-tit">${esc(d.titulo)}</p>
-      <dl class="disco-det">${det("Intérprete", d.interpretes || "Não indicado")}${det("Gravadora", d.gravadora)}${det("Código", d.codigo, "disco-cod")}</dl>
+      <dl class="disco-det">${detInterp(d)}${det("Gravadora", d.gravadora)}${det("Código", d.codigo, "disco-cod")}</dl>
     </figcaption></figure>`;
   d.el = li;
   $("#grid-main").appendChild(li);
@@ -273,7 +291,7 @@ DISCOS.forEach(d => {
 // no celular (sem mouse over), um toque vira a capa
 if (!matchMedia("(hover: hover)").matches)
   $("#grid-main").addEventListener("click", e => { const c = e.target.closest(".disco-capa.tem-verso"); if (c) c.classList.toggle("virado"); });
-$("#grid-main").addEventListener("click", e => { const b = e.target.closest(".mais-autores"); if (b) b.parentNode.textContent = b.dataset.todos; });
+$("#grid-main").addEventListener("click", e => { const b = e.target.closest(".mais-autores"); if (b) { const p = b.parentNode; p.textContent = b.dataset.todos; p.dataset.aberto = 1; } });
 $("#planilha").href = PLANILHA;
 if (ATUALIZADO) $("#atualizado").textContent = ` (atualizada em ${ATUALIZADO.split("-").reverse().join("/")})`;
 
@@ -411,6 +429,7 @@ function apply() {
   });
   $("#sec-main").hidden = !n;
   $("#empty").hidden = n > 0;
+  cabeInterpretes();
   $("#f-ord").value = state.ord;
   $("#f-ano").value = state.ano;
   $("#f-fmt").value = state.fmt;
