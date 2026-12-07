@@ -164,8 +164,6 @@ button{font:inherit;color:inherit}
 .disco-det div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px}
 .disco-sel{margin:2px 0 0;font-size:12px;color:var(--muted);line-height:1.4}
 .disco-sel .disco-cod{font-family:var(--mono)}
-.disco-sel a{color:inherit;font-family:var(--mono);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
-.disco-sel a:hover{color:var(--ink);text-decoration-color:currentColor}
 .disco-det dt{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding-top:2px}
 .disco-det dd{margin:0;color:var(--ink-2)}
 .disco-cod{font-family:var(--mono);font-size:12px}
@@ -239,7 +237,7 @@ button{font:inherit;color:inherit}
 </main>
 
 <footer class="rodape"><div class="wrap">
-  <span class="ver" title="Versão">v1.10 · 07/12/2026</span>
+  <span class="ver" title="Versão">v1.11 · 07/12/2026</span>
 </div></footer>
 
 <script src="discos.js"></script>
@@ -259,9 +257,9 @@ DISCOS.forEach(d => { d.lista = d.autores.length ? d.autores : [VARIOS]; d.nome 
 const juntaNomes = l => l.length > 1 ? l.slice(0, -1).join(", ") + " & " + l[l.length - 1] : l[0];
 const nomeCartao = d => d.lista.length <= 3 ? esc(juntaNomes(d.lista))
   : `${esc(d.lista.slice(0, 2).join(", "))} <button type="button" class="mais-autores" data-todos="${esc(juntaNomes(d.lista))}">+ ${d.lista.length - 2} autores</button>`;
-// gravadora · código, como no Música & Futebol (o código leva ao Discogs quando a planilha cita a fonte)
+// gravadora · código, como no Música & Futebol
 const selo = d => {
-  const cod = d.codigo ? (d.dg ? `<a href="https://www.discogs.com/release/${d.dg}" target="_blank" rel="noopener" title="Ver no Discogs">${esc(d.codigo)}</a>` : `<span class="disco-cod">${esc(d.codigo)}</span>`) : "";
+  const cod = d.codigo ? `<span class="disco-cod">${esc(d.codigo)}</span>` : "";
   const p = [d.gravadora ? esc(d.gravadora) : "", cod].filter(Boolean).join(" · ");
   return p ? `<p class="disco-sel">${p}</p>` : "";
 };
