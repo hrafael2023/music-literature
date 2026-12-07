@@ -153,6 +153,8 @@ button{font:inherit;color:inherit}
 .disco-ano{font-family:var(--mono);color:var(--ink-2)}
 .disco-fmt{text-transform:uppercase;letter-spacing:.1em;font-size:10.5px;font-weight:600}
 .disco-jog{margin:0;font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.mais-autores{padding:0;border:0;background:none;font:inherit;font-weight:500;color:var(--accent);cursor:pointer;white-space:nowrap}
+.mais-autores:hover{text-decoration:underline;text-underline-offset:3px}
 .disco-tit{margin:0;font-size:13px;color:var(--ink-2);line-height:1.4}
 .disco-det{margin:4px 0 0;padding:0;display:grid;gap:3px;font-size:12.5px;line-height:1.4;color:var(--muted)}
 .disco-det div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px}
@@ -230,7 +232,7 @@ button{font:inherit;color:inherit}
 
 <footer class="rodape"><div class="wrap">
   <span>Música &amp; Literatura · Herbert Freitas · Dados: <a id="planilha" href="#">planilha da Discografia da Literatura Brasileira</a><span id="atualizado"></span></span>
-  <span class="ver" title="Versão">v1.2 · 07/12/2026</span>
+  <span class="ver" title="Versão">v1.3 · 07/12/2026</span>
 </div></footer>
 
 <script src="discos.js"></script>
@@ -246,6 +248,10 @@ $("#total").textContent = DISCOS.length;
 // autores: um disco com dois autores conta para cada um; sem autor individual = "Vários autores"
 const VARIOS = "Vários autores";
 DISCOS.forEach(d => { d.lista = d.autores.length ? d.autores : [VARIOS]; d.nome = d.lista.join(" & "); });
+// até 3 autores aparecem por inteiro; com mais, mostra 2 e um botão "+ N autores" que abre a lista toda
+const juntaNomes = l => l.length > 1 ? l.slice(0, -1).join(", ") + " & " + l[l.length - 1] : l[0];
+const nomeCartao = d => d.lista.length <= 3 ? esc(juntaNomes(d.lista))
+  : `${esc(d.lista.slice(0, 2).join(", "))} <button type="button" class="mais-autores" data-todos="${esc(juntaNomes(d.lista))}">+ ${d.lista.length - 2} autores</button>`;
 const det = (rot, v, cls = "") => v ? `<div><dt>${rot}</dt><dd class="${cls}">${esc(v)}</dd></div>` : "";
 
 DISCOS.forEach(d => {
@@ -254,7 +260,7 @@ DISCOS.forEach(d => {
     <div class="disco-img"><div class="disco-capa${d.verso ? " tem-verso" : ""}"><img class="frente" src="capas/${d.img}" alt="Capa de ${esc(d.titulo)}, ${esc(d.nome)}" loading="lazy">${d.verso ? `<img class="verso" src="capas/${d.verso}" alt="Contracapa" loading="lazy">` : ""}</div></div>
     <figcaption class="disco-info">
       <div class="disco-meta"><span class="disco-ano">${d.ano || "sem data"}</span><span class="disco-fmt">${d.fmt ? fmtTxt(d.fmt) : ""}</span></div>
-      <p class="disco-jog">${esc(d.nome)}</p>
+      <p class="disco-jog">${nomeCartao(d)}</p>
       <p class="disco-tit">${esc(d.titulo)}</p>
       <dl class="disco-det">${det("Intérprete", d.interpretes || "Não indicado")}${det("Gravadora", d.gravadora)}${det("Código", d.codigo, "disco-cod")}</dl>
     </figcaption></figure>`;
@@ -264,6 +270,7 @@ DISCOS.forEach(d => {
 // no celular (sem mouse over), um toque vira a capa
 if (!matchMedia("(hover: hover)").matches)
   $("#grid-main").addEventListener("click", e => { const c = e.target.closest(".disco-capa.tem-verso"); if (c) c.classList.toggle("virado"); });
+$("#grid-main").addEventListener("click", e => { const b = e.target.closest(".mais-autores"); if (b) b.parentNode.textContent = b.dataset.todos; });
 $("#planilha").href = PLANILHA;
 if (ATUALIZADO) $("#atualizado").textContent = ` (atualizada em ${ATUALIZADO.split("-").reverse().join("/")})`;
 
