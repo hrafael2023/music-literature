@@ -135,11 +135,18 @@ button{font:inherit;color:inherit}
 @media (max-width:800px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .disco{display:flex;flex-direction:column;height:100%;margin:0}
-.disco-img{position:relative;display:block;aspect-ratio:1/1;background:var(--paper);transition:background .25s ease}
-.disco-img img{position:absolute;inset:9%;width:82%;height:82%;object-fit:contain;
-  filter:drop-shadow(0 8px 16px var(--sombra));transition:transform .35s cubic-bezier(.2,.7,.2,1),filter .35s ease}
+.disco-img{position:relative;display:block;aspect-ratio:1/1;background:var(--paper);transition:background .25s ease;perspective:1600px}
+/* capa e contracapa: duas faces de um mesmo cartão 3D; no mouse over ele gira e mostra o verso */
+.disco-capa{position:absolute;inset:9%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.45,.05,.2,1)}
+.disco-capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;
+  filter:drop-shadow(0 8px 16px var(--sombra));transition:filter .35s ease}
+.disco-capa img.verso{transform:rotateY(180deg)}
 .disco:hover .disco-img{background:var(--tile)}
-.disco:hover .disco-img img{transform:scale(1.04);filter:drop-shadow(0 12px 22px var(--sombra-hover))}
+.disco:hover .disco-capa{transform:scale(1.04)}
+.disco:hover .disco-capa.tem-verso,.disco-capa.tem-verso.virado{transform:rotateY(180deg) scale(1.04)}
+.disco:hover .disco-capa img{filter:drop-shadow(0 12px 22px var(--sombra-hover))}
+.disco-capa.tem-verso{cursor:pointer}
 .disco-info{border-top:1px solid var(--line);padding:16px 18px 20px;display:grid;gap:6px}
 .disco-meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
 .disco-ano{font-family:var(--mono);color:var(--ink-2)}
@@ -151,10 +158,6 @@ button{font:inherit;color:inherit}
 .disco-det dt{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding-top:2px}
 .disco-det dd{margin:0;color:var(--ink-2)}
 .disco-cod{font-family:var(--mono);font-size:12px}
-.disco-img img{transition:transform .35s cubic-bezier(.2,.7,.2,1),filter .35s ease,opacity .35s ease}
-.disco-img img.verso{opacity:0}
-.disco:hover .disco-img img.verso{opacity:1}
-.disco:hover .disco-img img.frente.tem-verso{opacity:0}
 @media (max-width:520px){.disco-info{padding:12px 12px 16px}.disco-jog{font-size:15px}}
 
 .vazio{border:1px solid var(--line);padding:40px 24px;color:var(--muted);margin:0 0 64px}
@@ -223,7 +226,7 @@ button{font:inherit;color:inherit}
 
 <footer class="rodape"><div class="wrap">
   <span>Música &amp; Literatura · Herbert Freitas · Dados: <a id="planilha" href="#">planilha da Discografia da Literatura Brasileira</a><span id="atualizado"></span></span>
-  <span class="ver" title="Versão">v1.0 · 07/12/2026</span>
+  <span class="ver" title="Versão">v1.1 · 07/12/2026</span>
 </div></footer>
 
 <script src="discos.js"></script>
@@ -244,7 +247,7 @@ const det = (rot, v, cls = "") => v ? `<div><dt>${rot}</dt><dd class="${cls}">${
 DISCOS.forEach(d => {
   const li = document.createElement("li");
   li.innerHTML = `<figure class="disco">
-    <div class="disco-img"><img class="frente${d.verso ? " tem-verso" : ""}" src="capas/${d.img}" alt="Capa de ${esc(d.titulo)}, ${esc(d.nome)}" loading="lazy">${d.verso ? `<img class="verso" src="capas/${d.verso}" alt="" loading="lazy">` : ""}</div>
+    <div class="disco-img"><div class="disco-capa${d.verso ? " tem-verso" : ""}"><img class="frente" src="capas/${d.img}" alt="Capa de ${esc(d.titulo)}, ${esc(d.nome)}" loading="lazy">${d.verso ? `<img class="verso" src="capas/${d.verso}" alt="Contracapa" loading="lazy">` : ""}</div></div>
     <figcaption class="disco-info">
       <div class="disco-meta"><span class="disco-ano">${d.ano || "sem data"}</span><span class="disco-fmt">${d.fmt ? fmtTxt(d.fmt) : ""}</span></div>
       <p class="disco-jog">${esc(d.nome)}</p>
@@ -254,6 +257,9 @@ DISCOS.forEach(d => {
   d.el = li;
   $("#grid-main").appendChild(li);
 });
+// no celular (sem mouse over), um toque vira a capa
+if (!matchMedia("(hover: hover)").matches)
+  $("#grid-main").addEventListener("click", e => { const c = e.target.closest(".disco-capa.tem-verso"); if (c) c.classList.toggle("virado"); });
 $("#planilha").href = PLANILHA;
 if (ATUALIZADO) $("#atualizado").textContent = ` (atualizada em ${ATUALIZADO.split("-").reverse().join("/")})`;
 
