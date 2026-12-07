@@ -17,6 +17,7 @@ Discos com poemas, contos e peças de escritores brasileiros — site irmão do
 | v1.10 | 07/12/2026 | Gravadora e código numa linha sem rótulos, como no Música & Futebol; o código leva ao Discogs |
 | v1.11 | 07/12/2026 | Código sem link para o Discogs |
 | v1.12 | 07/12/2026 | Em "Mais antigo", Modern Brazilian Poetry e Poemas de Natal trocam de posição |
+| v1.13 | 07/12/2026 | Ordem padrão aleatória (Modern Brazilian Poetry em primeiro); "Ordenar" abre com "Selecione" e as 3 opções |
 | v1.6 | 07/12/2026 | Intérpretes em no máximo 2 linhas; o que não cabe vira "+ N intérpretes" |
 |---|---|---|
 | v1.5 | 07/12/2026 | Escala das capas: 7" a 70% e 10" a 88% do tamanho do 12" |

@@ -222,6 +222,7 @@ button{font:inherit;color:inherit}
   <div class="vista">
     <label class="ordenar"><span class="rot">Ordenar</span>
       <select id="f-ord">
+        <option value="aleatorio" hidden>Selecione</option>
         <option value="antigo">Mais antigo</option>
         <option value="recente">Mais recente</option>
         <option value="alfa">Ordem alfabética</option>
@@ -237,12 +238,12 @@ button{font:inherit;color:inherit}
 </main>
 
 <footer class="rodape"><div class="wrap">
-  <span class="ver" title="Versão">v1.12 · 07/12/2026</span>
+  <span class="ver" title="Versão">v1.13 · 07/12/2026</span>
 </div></footer>
 
 <script src="discos.js"></script>
 <script>
-const state = {ord:"antigo", ano:"all", fmt:"all", pl:"all", grav:"all"};
+const state = {ord:"aleatorio", ano:"all", fmt:"all", pl:"all", grav:"all"};
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmtTxt = f => f.replace('"', "”");
@@ -372,7 +373,7 @@ function combo(sel) {
     + `<div class="combo-lista" role="listbox" aria-label="${nome}"></div>`;
   const lista = painel.querySelector(".combo-lista");
   const filtro = painel.querySelector(".combo-filtro");
-  [...sel.options].forEach(o => {
+  [...sel.options].filter(o => !o.hidden).forEach(o => {
     const b = document.createElement("button");
     b.type = "button"; b.className = "combo-op"; b.setAttribute("role", "option"); b.dataset.valor = o.value;
     b.innerHTML = `<span>${esc(o.dataset.nome || o.textContent)}</span>${o.dataset.n ? `<span class="combo-n">${o.dataset.n}</span>` : ""}`;
@@ -428,23 +429,17 @@ if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
 
 // ordem: ano (sem data no fim) ou nome do autor; desempate por nome e título
 const cmpTxt = (a, b) => a.localeCompare(b, "pt-BR");
+// ordem padrão: aleatória, sorteada a cada visita; Modern Brazilian Poetry (FL 9914) sempre em primeiro
+const PRIMEIRO = "FL 9914";
+DISCOS.forEach(d => { d.sorte = d.codigo === PRIMEIRO ? -1 : Math.random(); });
 const ORDENS = {
+  aleatorio: (a, b) => a.sorte - b.sorte,
   antigo:  (a, b) => (!a.ano - !b.ano) || cmpTxt(a.ano || "", b.ano || "") || cmpTxt(a.nome, b.nome) || cmpTxt(a.titulo, b.titulo),
   recente: (a, b) => (!a.ano - !b.ano) || cmpTxt(b.ano || "", a.ano || "") || cmpTxt(a.nome, b.nome) || cmpTxt(a.titulo, b.titulo),
   alfa:    (a, b) => cmpTxt(a.nome, b.nome) || cmpTxt(a.ano || "9999", b.ano || "9999") || cmpTxt(a.titulo, b.titulo),
 };
-// trocas de posição pedidas na ordem "Mais antigo" (pelos códigos): Modern Brazilian Poetry no lugar de Poemas de Natal
-const TROCAS = [["LPI-1003", "FL 9914"]];
-function ordena() {
-  const l = [...DISCOS].sort(ORDENS[state.ord]);
-  if (state.ord === "antigo") TROCAS.forEach(([x, y]) => {
-    const i = l.findIndex(d => d.codigo === x), j = l.findIndex(d => d.codigo === y);
-    if (i >= 0 && j >= 0) [l[i], l[j]] = [l[j], l[i]];
-  });
-  return l;
-}
 function apply() {
-  ordena().forEach(d => d.el.parentNode.appendChild(d.el));
+  [...DISCOS].sort(ORDENS[state.ord]).forEach(d => d.el.parentNode.appendChild(d.el));
   let n = 0;
   DISCOS.forEach(d => {
     const ok = (state.ano === "all" || anoDe(d) === state.ano) && (state.fmt === "all" || d.fmt === state.fmt) && (state.pl === "all" || d.lista.includes(state.pl)) && (state.grav === "all" || d.gravadora === state.grav);
@@ -463,7 +458,7 @@ function apply() {
   $("#f-grav").value = state.grav;
   syncs.forEach(f => f());
   const q = new URLSearchParams();
-  if (state.ord !== "antigo") q.set("ordem", state.ord);
+  if (state.ord !== "aleatorio") q.set("ordem", state.ord);
   if (state.ano !== "all") q.set("ano", state.ano);
   if (state.fmt !== "all") q.set("formato", state.fmt.replace('"', ""));
   if (state.pl !== "all") q.set("autor", state.pl);
