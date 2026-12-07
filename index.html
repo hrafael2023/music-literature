@@ -81,7 +81,7 @@ button{font:inherit;color:inherit}
   background:transparent no-repeat right 2px center/14px var(--seta)}
 .ordenar select:focus{outline:none}
 .ordenar .combo-painel{top:calc(100% + 6px);left:-8px;width:220px}
-.filtros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);margin:16px 0 0;position:sticky;top:60px;z-index:10;background:var(--paper)}
+.filtros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);margin:16px 0 0;position:sticky;top:60px;z-index:10;background:var(--paper)}
 .filtros label{display:block;padding:10px 16px 12px;border-left:1px solid var(--line)}
 .filtros label:first-child{border-left:0}
 .filtros label:focus-within{background:var(--tile)}
@@ -121,7 +121,8 @@ button{font:inherit;color:inherit}
 .com-combo.tem-valor .combo-botao{background-image:none}
 @media (max-width:640px){
   .filtros{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .filtros label:last-child{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}
+  .filtros label:nth-child(odd){border-left:0}
+  .filtros label:nth-child(n+3){border-top:1px solid var(--line)}
 }
 
 /* seções */
@@ -205,6 +206,9 @@ button{font:inherit;color:inherit}
     <label><span class="rot">Autor</span>
       <select id="f-pl"><option value="all">Todos</option></select>
     </label>
+    <label><span class="rot">Gravadora</span>
+      <select id="f-grav"><option value="all">Todas</option></select>
+    </label>
   </nav>
 
   <div class="vista">
@@ -226,12 +230,12 @@ button{font:inherit;color:inherit}
 
 <footer class="rodape"><div class="wrap">
   <span>Música &amp; Literatura · Herbert Freitas · Dados: <a id="planilha" href="#">planilha da Discografia da Literatura Brasileira</a><span id="atualizado"></span></span>
-  <span class="ver" title="Versão">v1.1 · 07/12/2026</span>
+  <span class="ver" title="Versão">v1.2 · 07/12/2026</span>
 </div></footer>
 
 <script src="discos.js"></script>
 <script>
-const state = {ord:"antigo", ano:"all", fmt:"all", pl:"all"};
+const state = {ord:"antigo", ano:"all", fmt:"all", pl:"all", grav:"all"};
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmtTxt = f => f.replace('"', "”");
@@ -274,6 +278,16 @@ Object.keys(tally)
     o.dataset.nome = p; o.dataset.n = tally[p];
     $("#f-pl").appendChild(o);
   });
+
+// combo de gravadoras, em ordem alfabética
+const gravs = {};
+DISCOS.forEach(d => { if (d.gravadora) gravs[d.gravadora] = (gravs[d.gravadora] || 0) + 1; });
+Object.keys(gravs).sort((a, b) => a.localeCompare(b, "pt-BR")).forEach(g => {
+  const o = document.createElement("option");
+  o.value = g; o.textContent = `${g} (${gravs[g]})`;
+  o.dataset.nome = g; o.dataset.n = gravs[g];
+  $("#f-grav").appendChild(o);
+});
 
 // combo de anos: em ordem cronológica; discos sem ano ficam no fim
 const anoDe = d => d.ano || "sem";
@@ -365,7 +379,7 @@ function combo(sel) {
   });
 }
 if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  combo($("#f-ord")); combo($("#f-ano")); combo($("#f-fmt")); combo($("#f-pl"));
+  combo($("#f-ord")); combo($("#f-ano")); combo($("#f-fmt")); combo($("#f-pl")); combo($("#f-grav"));
   document.addEventListener("click", e => { if (aberto && !aberto.label.contains(e.target)) fecha(false); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") fecha(true); });
 }
@@ -381,7 +395,7 @@ function apply() {
   [...DISCOS].sort(ORDENS[state.ord]).forEach(d => d.el.parentNode.appendChild(d.el));
   let n = 0;
   DISCOS.forEach(d => {
-    const ok = (state.ano === "all" || anoDe(d) === state.ano) && (state.fmt === "all" || d.fmt === state.fmt) && (state.pl === "all" || d.lista.includes(state.pl));
+    const ok = (state.ano === "all" || anoDe(d) === state.ano) && (state.fmt === "all" || d.fmt === state.fmt) && (state.pl === "all" || d.lista.includes(state.pl)) && (state.grav === "all" || d.gravadora === state.grav);
     d.el.hidden = !ok;
     if (ok) n++;
   });
@@ -391,17 +405,20 @@ function apply() {
   $("#f-ano").value = state.ano;
   $("#f-fmt").value = state.fmt;
   $("#f-pl").value = state.pl;
+  $("#f-grav").value = state.grav;
   syncs.forEach(f => f());
   const q = new URLSearchParams();
   if (state.ord !== "antigo") q.set("ordem", state.ord);
   if (state.ano !== "all") q.set("ano", state.ano);
   if (state.fmt !== "all") q.set("formato", state.fmt.replace('"', ""));
   if (state.pl !== "all") q.set("autor", state.pl);
+  if (state.grav !== "all") q.set("gravadora", state.grav);
   history.replaceState(null, "", q.toString() ? "?" + q : location.pathname);
 }
 
 $("#f-fmt").addEventListener("change", e => { state.fmt = e.target.value; apply(); });
 $("#f-pl").addEventListener("change", e => { state.pl = e.target.value; apply(); });
+$("#f-grav").addEventListener("change", e => { state.grav = e.target.value; apply(); });
 $("#f-ord").addEventListener("change", e => { state.ord = e.target.value; apply(); });
 $("#f-ano").addEventListener("change", e => { state.ano = e.target.value; apply(); });
 
@@ -411,6 +428,7 @@ if (ORDENS[qs.get("ordem")]) state.ord = qs.get("ordem");
 if (qs.get("ano") && anos[qs.get("ano")]) state.ano = qs.get("ano");
 if (["7", "10", "12"].includes(qs.get("formato"))) state.fmt = qs.get("formato") + '"';
 if (qs.get("autor") && tally[qs.get("autor")]) state.pl = qs.get("autor");
+if (qs.get("gravadora") && gravs[qs.get("gravadora")]) state.grav = qs.get("gravadora");
 apply();
 
 // tema claro/escuro

@@ -12,5 +12,6 @@ Discos com poemas, contos e peças de escritores brasileiros — site irmão do
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v1.2 | 07/12/2026 | Filtro Gravadora |
 | v1.1 | 07/12/2026 | Capa gira no mouse over e mostra a contracapa (no celular, com um toque) |
 | v1.0 | 07/12/2026 | Primeira versão: 49 discos com capa, filtros Ano, Formato e Autor |
