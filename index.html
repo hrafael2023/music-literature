@@ -17,6 +17,7 @@
   --paper:#ffffff;--tile:#f3f4f1;--accent:#0e6b4f;
   --topo:rgba(255,255,255,.92);--sombra-painel:rgba(0,0,0,.08);--sombra:rgba(20,30,25,.18);--sombra-hover:rgba(20,30,25,.26);
   --seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316201e' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --lupa:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316201e' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
   --max:1360px;--gutter:clamp(16px,3vw,32px);
   --font:"DM Sans","Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace;
   color-scheme:light;
@@ -26,12 +27,14 @@
   --paper:#111715;--tile:#1a211f;--accent:#5fc9a0;
   --topo:rgba(17,23,21,.9);--sombra-painel:rgba(0,0,0,.45);--sombra:rgba(0,0,0,.45);--sombra-hover:rgba(0,0,0,.6);
   --seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9ecea' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --lupa:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9ecea' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
   color-scheme:dark}}
 :root[data-theme="dark"]{
   --ink:#e9ecea;--ink-2:#c3cac7;--muted:#8e9894;--line:#2b3330;
   --paper:#111715;--tile:#1a211f;--accent:#5fc9a0;
   --topo:rgba(17,23,21,.9);--sombra-painel:rgba(0,0,0,.45);--sombra:rgba(0,0,0,.45);--sombra-hover:rgba(0,0,0,.6);
   --seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9ecea' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --lupa:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9ecea' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
   color-scheme:dark}
 
 *,*::before,*::after{box-sizing:border-box}
@@ -96,6 +99,13 @@ button{font:inherit;color:inherit}
 @media (max-width:640px){.sobre-grid{grid-template-columns:minmax(0,1fr)}.livro-cena{width:170px;margin:0 auto}}
 @media (prefers-reduced-motion:reduce){.livro,.livro.segue{transition:none}}
 
+/* busca por texto, acima dos filtros, como a do Arquivo do brstamps */
+.busca{display:flex;border:1px solid var(--line);margin:28px 0 0}
+.busca input{width:100%;min-height:64px;padding:0 24px 0 56px;border:0;border-radius:0;font:inherit;font-size:17px;color:var(--ink);
+  background:var(--paper) no-repeat 22px 50%/20px var(--lupa);-webkit-appearance:none;appearance:none}
+.busca input:focus{outline:none;background-color:var(--tile)}
+.busca input::placeholder{color:var(--muted);opacity:1}
+@media (max-width:640px){.busca input{min-height:54px;font-size:16px;padding-left:48px;background-position:18px 50%}}
 /* filtros: caixas com rótulo em versalete, como no Arquivo do brstamps */
 /* Ordenar: discreto, em uma linha ("ORDENAR  Mais antigo ▾"), sem caixa, como no brstamps */
 .vista{display:flex;align-items:center;gap:18px;margin:20px 0 24px}
@@ -226,6 +236,10 @@ button{font:inherit;color:inherit}
     <div class="capa-num"><b id="total"></b><span id="total-rot">discos</span></div>
   </section>
 
+  <form class="busca" role="search" onsubmit="return false">
+    <input type="search" id="f-q" placeholder="Busque por título, poema, autor ou intérprete" data-ph="Busque por título, poema, autor ou intérprete" aria-label="Buscar" autocomplete="off" enterkeyhint="search">
+  </form>
+
   <nav class="filtros" aria-label="Filtros">
     <label><span class="rot">Ano</span>
       <select id="f-ano"><option value="all">Todos</option></select>
@@ -261,17 +275,17 @@ button{font:inherit;color:inherit}
     <ul class="grade" id="grid-main"></ul>
   </section>
 
-  <p class="vazio" id="empty" hidden>Nenhum disco com esses filtros.</p>
+  <p class="vazio" id="empty" hidden>Nenhum disco com essa busca e esses filtros.</p>
 </main>
 
 <footer class="rodape"><div class="wrap">
-  <span class="ver" title="Versão">v1.21 · 07/12/2026</span>
+  <span class="ver" title="Versão">v1.22 · 07/12/2026</span>
 </div></footer>
 
 <dialog class="sobre" id="sobre" aria-labelledby="sobre-tit">
   <button type="button" class="sobre-fecha" id="sobre-fecha" aria-label="Fechar">×</button>
   <div class="sobre-grid">
-    <div class="livro-cena"><div class="livro"><span class="lombada"></span><img src="livro.jpg" width="560" height="849" alt="Capa do livro Discografia da Literatura Brasileira, de Sebastião de Souza (Editora Cátedra / MEC, 1977)"></div></div>
+    <div class="livro-cena"><div class="livro"><span class="lombada"></span><img src="livro.webp" width="560" height="849" alt="Capa do livro Discografia da Literatura Brasileira, de Sebastião de Souza (Editora Cátedra / MEC, 1977)"></div></div>
     <div class="sobre-texto">
       <p class="rotulo">Sobre</p>
       <h2 id="sobre-tit">Um livro de 1977</h2>
@@ -284,7 +298,7 @@ button{font:inherit;color:inherit}
 </dialog>
 <script src="discos.js"></script>
 <script>
-const state = {ord:"padrao", ano:"all", fmt:"all", pl:"all", grav:"all"};
+const state = {q:"", ord:"padrao", ano:"all", fmt:"all", pl:"all", grav:"all"};
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmtTxt = f => f.replace('"', "”");
@@ -295,6 +309,17 @@ $("#total").textContent = DISCOS.length;
 // autores: um disco com dois autores conta para cada um; sem autor individual = "Vários autores"
 const VARIOS = "Vários autores";
 DISCOS.forEach(d => { d.lista = d.autores.length ? d.autores : [VARIOS]; d.nome = d.lista.join(" & "); });
+// busca: sem acentos e sem maiúsculas; procura em título, faixas (poemas), autores e intérpretes
+const norm = t => String(t).normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+DISCOS.forEach(d => { d.busca = " " + norm([d.titulo, ...(d.faixas || []), ...d.autores, d.interpretes].join(" ")).replace(/[^\p{L}\p{N}]+/gu, " ") + " "; });
+// trechos entre aspas são buscados como palavras inteiras ("rio" não acha "Riograndense"); o resto, por pedaço de palavra
+function casaBusca(d) {
+  const bruto = state.q.replace(/[“”„]/g, '"');
+  const exatos = [...bruto.matchAll(/"([^"]*)"?/g)].map(m => norm(m[1]).replace(/[^\p{L}\p{N}]+/gu, " ").trim()).filter(Boolean);
+  const termos = norm(bruto.replace(/"[^"]*"?/g, " ")).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  return exatos.every(e => d.busca.includes(" " + e + " ")) && termos.every(t => d.busca.includes(t));
+}
+
 // até 3 autores aparecem por inteiro; com mais, mostra 2 e um botão "+ N autores" que abre a lista toda
 const juntaNomes = l => l.length > 1 ? l.slice(0, -1).join(", ") + " & " + l[l.length - 1] : l[0];
 const nomeCartao = d => d.lista.length <= 3 ? esc(juntaNomes(d.lista))
@@ -482,7 +507,7 @@ function apply() {
   [...DISCOS].sort(ORDENS[state.ord]).forEach(d => d.el.parentNode.appendChild(d.el));
   let n = 0;
   DISCOS.forEach(d => {
-    const ok = (state.ano === "all" || anoDe(d) === state.ano) && (state.fmt === "all" || d.fmt === state.fmt) && (state.pl === "all" || d.lista.includes(state.pl)) && (state.grav === "all" || d.gravadora === state.grav);
+    const ok = casaBusca(d) && (state.ano === "all" || anoDe(d) === state.ano) && (state.fmt === "all" || d.fmt === state.fmt) && (state.pl === "all" || d.lista.includes(state.pl)) && (state.grav === "all" || d.gravadora === state.grav);
     d.el.hidden = !ok;
     if (ok) n++;
   });
@@ -498,6 +523,7 @@ function apply() {
   $("#f-grav").value = state.grav;
   syncs.forEach(f => f());
   const q = new URLSearchParams();
+  if (state.q.trim()) q.set("q", state.q.trim());
   if (state.ord !== "padrao") q.set("ordem", state.ord);
   if (state.ano !== "all") q.set("ano", state.ano);
   if (state.fmt !== "all") q.set("formato", state.fmt.replace('"', ""));
@@ -506,6 +532,9 @@ function apply() {
   history.replaceState(null, "", q.toString() ? "?" + q : location.pathname);
 }
 
+$("#f-q").addEventListener("input", e => { state.q = e.target.value; apply(); });
+// celular: o texto longo do campo vira só "Buscar"
+{ const c = $("#f-q"), mq = matchMedia("(max-width:640px)"), poe = () => { c.placeholder = mq.matches ? "Buscar" : c.dataset.ph; }; poe(); mq.addEventListener("change", poe); }
 $("#f-fmt").addEventListener("change", e => { state.fmt = e.target.value; apply(); });
 $("#f-pl").addEventListener("change", e => { state.pl = e.target.value; apply(); });
 $("#f-grav").addEventListener("change", e => { state.grav = e.target.value; apply(); });
@@ -514,6 +543,7 @@ $("#f-ano").addEventListener("change", e => { state.ano = e.target.value; apply(
 
 // filtros vindos da URL (?formato=10&autor=Manuel%20Bandeira)
 const qs = new URLSearchParams(location.search);
+if (qs.get("q")) { state.q = qs.get("q"); $("#f-q").value = state.q; }
 if (ORDENS[qs.get("ordem")]) state.ord = qs.get("ordem");
 if (qs.get("ano") && anos[qs.get("ano")]) state.ano = qs.get("ano");
 if (["7", "10", "12"].includes(qs.get("formato"))) state.fmt = qs.get("formato") + '"';

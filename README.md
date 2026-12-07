@@ -13,6 +13,7 @@ outros intérpretes — site irmão do
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v1.22 | 07/12/2026 | Busca por texto (título, poema, autor e intérprete) acima dos filtros, como no brstamps; capas e livro em WebP (12 MB → 8 MB) |
 | v1.21 | 07/12/2026 | A capa vira para a contracapa no clique (não mais no mouse over); no Sobre, o livro fica de frente e volta de frente quando o mouse sai do box |
 | v1.20 | 07/12/2026 | Menu: "Música & Futebol Brasileiro" |
 | v1.19 | 07/12/2026 | Botão "Sobre": o livro de Sebastião de Souza (1977) que inspirou o projeto, com a capa em 3D |
