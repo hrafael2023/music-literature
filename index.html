@@ -86,7 +86,7 @@ button{font:inherit;color:inherit}
 .sobre-texto p:last-child{margin:18px 0 0;color:var(--ink)}
 .sobre-texto a{color:var(--accent);font-weight:600}
 .livro-cena{perspective:1100px;padding:12px 6px 22px}
-.livro{--rx:4deg;--ry:-16deg;position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.livro{--rx:0deg;--ry:0deg;position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .livro.segue{transition:transform .12s ease-out}
 .livro img{width:100%;border-radius:1px 3px 3px 1px;transform:translateZ(7px);box-shadow:0 18px 36px -12px var(--sombra-hover),0 4px 10px var(--sombra)}
 .livro::before{content:"";position:absolute;top:2px;bottom:2px;right:0;width:14px;transform:translateX(7px) rotateY(90deg);
@@ -173,7 +173,8 @@ button{font:inherit;color:inherit}
 .disco-capa.pol-7{--k:.7}
 .disco:hover .disco-img{background:var(--tile)}
 .disco:hover .disco-capa{transform:scale(1.04)}
-.disco:hover .disco-capa.tem-verso,.disco-capa.tem-verso.virado{transform:rotateY(180deg) scale(1.04)}
+.disco-capa.tem-verso.virado{transform:rotateY(180deg)}
+.disco:hover .disco-capa.tem-verso.virado{transform:rotateY(180deg) scale(1.04)}
 .disco:hover .disco-capa img{filter:drop-shadow(0 12px 22px var(--sombra-hover))}
 .disco-capa.tem-verso{cursor:pointer}
 .disco-info{border-top:1px solid var(--line);padding:16px 18px 20px;display:grid;gap:6px}
@@ -264,7 +265,7 @@ button{font:inherit;color:inherit}
 </main>
 
 <footer class="rodape"><div class="wrap">
-  <span class="ver" title="Versão">v1.20 · 07/12/2026</span>
+  <span class="ver" title="Versão">v1.21 · 07/12/2026</span>
 </div></footer>
 
 <dialog class="sobre" id="sobre" aria-labelledby="sobre-tit">
@@ -325,7 +326,7 @@ addEventListener("resize", () => { cancelAnimationFrame(reajuste); reajuste = re
 DISCOS.forEach(d => {
   const li = document.createElement("li");
   li.innerHTML = `<figure class="disco">
-    <div class="disco-img"><div class="disco-capa pol-${parseInt(d.fmt) || 12}${d.verso ? " tem-verso" : ""}"><img class="frente" src="capas/${d.img}" alt="Capa de ${esc(d.titulo)}, ${esc(d.nome)}" loading="lazy">${d.verso ? `<img class="verso" src="capas/${d.verso}" alt="Contracapa" loading="lazy">` : ""}</div></div>
+    <div class="disco-img"><div class="disco-capa pol-${parseInt(d.fmt) || 12}${d.verso ? " tem-verso" : ""}"${d.verso ? ' role="button" tabindex="0" aria-pressed="false" aria-label="Mostrar a contracapa"' : ""}><img class="frente" src="capas/${d.img}" alt="Capa de ${esc(d.titulo)}, ${esc(d.nome)}" loading="lazy">${d.verso ? `<img class="verso" src="capas/${d.verso}" alt="Contracapa" loading="lazy">` : ""}</div></div>
     <figcaption class="disco-info">
       <div class="disco-meta"><span class="disco-ano">${d.ano || "sem data"}</span><span class="disco-fmt">${d.fmt ? fmtTxt(d.fmt) : ""}</span></div>
       <p class="disco-jog">${nomeCartao(d)}</p>
@@ -336,9 +337,10 @@ DISCOS.forEach(d => {
   d.el = li; li.dataset.i = DISCOS.indexOf(d);
   $("#grid-main").appendChild(li);
 });
-// no celular (sem mouse over), um toque vira a capa
-if (!matchMedia("(hover: hover)").matches)
-  $("#grid-main").addEventListener("click", e => { const c = e.target.closest(".disco-capa.tem-verso"); if (c) c.classList.toggle("virado"); });
+// um clique (ou toque, ou Enter/Espaço) vira a capa para a contracapa e de volta
+const vira = c => { const v = c.classList.toggle("virado"); c.setAttribute("aria-pressed", v); c.setAttribute("aria-label", v ? "Mostrar a capa" : "Mostrar a contracapa"); };
+$("#grid-main").addEventListener("click", e => { const c = e.target.closest(".disco-capa.tem-verso"); if (c) vira(c); });
+$("#grid-main").addEventListener("keydown", e => { const c = e.target.closest(".disco-capa.tem-verso"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); vira(c); } });
 // "+" abre a lista toda e põe um "−" no fim; o "−" volta ao resumo
 $("#grid-main").addEventListener("click", e => {
   const b = e.target.closest(".mais-autores, .menos-nomes"); if (!b) return;
@@ -538,17 +540,20 @@ const livro = sobre.querySelector(".livro");
 document.getElementById("sobre-abre").addEventListener("click", () => sobre.showModal());
 document.getElementById("sobre-fecha").addEventListener("click", () => sobre.close());
 sobre.addEventListener("click", e => { if (e.target === sobre) sobre.close(); });
+const volta = () => { livro.classList.remove("segue"); livro.style.removeProperty("--ry"); livro.style.removeProperty("--rx"); };
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  // dentro do box a capa acompanha o mouse; fora dele (no fundo escuro) volta de frente
   sobre.addEventListener("pointermove", e => {
     if (e.pointerType !== "mouse") return;
+    const b = sobre.getBoundingClientRect();
+    if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) return volta();
     const r = livro.getBoundingClientRect();
-    const x = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (innerWidth / 2.5)));
-    const y = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (innerHeight / 2.5)));
+    const x = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (b.width / 2)));
+    const y = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (b.height / 2)));
     livro.classList.add("segue");
     livro.style.setProperty("--ry", `${(x * 24).toFixed(2)}deg`);
     livro.style.setProperty("--rx", `${(-y * 16).toFixed(2)}deg`);
   });
-  const volta = () => { livro.classList.remove("segue"); livro.style.removeProperty("--ry"); livro.style.removeProperty("--rx"); };
   sobre.addEventListener("pointerleave", volta);
   sobre.addEventListener("close", volta);
 }
