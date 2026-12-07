@@ -237,7 +237,7 @@ button{font:inherit;color:inherit}
 </main>
 
 <footer class="rodape"><div class="wrap">
-  <span class="ver" title="Versão">v1.11 · 07/12/2026</span>
+  <span class="ver" title="Versão">v1.12 · 07/12/2026</span>
 </div></footer>
 
 <script src="discos.js"></script>
@@ -433,8 +433,18 @@ const ORDENS = {
   recente: (a, b) => (!a.ano - !b.ano) || cmpTxt(b.ano || "", a.ano || "") || cmpTxt(a.nome, b.nome) || cmpTxt(a.titulo, b.titulo),
   alfa:    (a, b) => cmpTxt(a.nome, b.nome) || cmpTxt(a.ano || "9999", b.ano || "9999") || cmpTxt(a.titulo, b.titulo),
 };
+// trocas de posição pedidas na ordem "Mais antigo" (pelos códigos): Modern Brazilian Poetry no lugar de Poemas de Natal
+const TROCAS = [["LPI-1003", "FL 9914"]];
+function ordena() {
+  const l = [...DISCOS].sort(ORDENS[state.ord]);
+  if (state.ord === "antigo") TROCAS.forEach(([x, y]) => {
+    const i = l.findIndex(d => d.codigo === x), j = l.findIndex(d => d.codigo === y);
+    if (i >= 0 && j >= 0) [l[i], l[j]] = [l[j], l[i]];
+  });
+  return l;
+}
 function apply() {
-  [...DISCOS].sort(ORDENS[state.ord]).forEach(d => d.el.parentNode.appendChild(d.el));
+  ordena().forEach(d => d.el.parentNode.appendChild(d.el));
   let n = 0;
   DISCOS.forEach(d => {
     const ok = (state.ano === "all" || anoDe(d) === state.ano) && (state.fmt === "all" || d.fmt === state.fmt) && (state.pl === "all" || d.lista.includes(state.pl)) && (state.grav === "all" || d.gravadora === state.grav);
