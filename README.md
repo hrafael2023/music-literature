@@ -12,6 +12,7 @@ Discos com poemas, contos e peças de escritores brasileiros — site irmão do
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v1.5 | 07/12/2026 | Escala das capas: 7" a 70% e 10" a 88% do tamanho do 12" |
 | v1.4 | 07/12/2026 | Capas em escala: 12" no tamanho cheio, 10" e 7" proporcionalmente menores |
 | v1.3 | 07/12/2026 | Dados atualizados da planilha (sai o disco 66); discos com muitos autores mostram "+ N autores" |
 | v1.2 | 07/12/2026 | Filtro Gravadora |
