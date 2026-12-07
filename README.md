@@ -1,7 +1,7 @@
 # Música & Literatura
 
-Discos com poemas, contos e peças, na voz dos próprios autores e de seus
-intérpretes — site irmão do
+Discos com poemas, contos e peças em português, na voz dos próprios autores e de
+outros intérpretes — site irmão do
 [Música & Futebol](https://hrafael2023.github.io/music-football/), com a mesma estrutura
 (o autor no lugar do jogador).
 
@@ -13,6 +13,7 @@ intérpretes — site irmão do
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v1.17 | 07/12/2026 | Texto de apresentação: "em português, na voz dos próprios autores e de outros intérpretes" |
 | v1.16 | 07/12/2026 | Texto de apresentação sem nacionalidade: "na voz dos próprios autores e de seus intérpretes" |
 | v1.15 | 07/12/2026 | Texto de apresentação: os autores não são todos brasileiros; os intérpretes, sim |
 | v1.14 | 07/12/2026 | Ordem padrão fixa: sorteada uma vez (dados/ordem.json), discos novos no fim |
