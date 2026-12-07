@@ -53,5 +53,5 @@ const DISCOS = [
   {"n": 65, "autores": ["Augusto Frederico Schmidt", "Abgar Renault"], "interpretes": "Augusto Frederico Schmidt & Abgar Renault", "titulo": "Poesias", "ano": null, "gravadora": "Festa", "codigo": "LPP-003", "fmt": "10\"", "img": "lpp-003-a.jpg", "verso": "lpp-003-b.jpg"},
   {"n": 66, "autores": ["Érico Veríssimo"], "interpretes": "Érico Veríssimo", "titulo": "Fragmentos de \"O Tempo e o Vento\"", "ano": null, "gravadora": "Festa", "codigo": "FP-7008", "fmt": "7\"", "img": "fp-7008-a.jpg", "verso": null},
   {"n": 68, "autores": ["Mario Quintana"], "interpretes": "Mario Quintana", "titulo": "Mario Quintana", "ano": null, "gravadora": "Festa", "codigo": "FP-7007", "fmt": "7\"", "img": "fp-7007-a.jpg", "verso": null},
-  {"n": 69, "autores": ["Sérgio Porto"], "interpretes": "Sérgio Porto", "titulo": "Stanislaw Ponte Preta por Sérgio Pôrto", "ano": "1968", "gravadora": "Festa", "codigo": "IG-29.015", "fmt": "7\"", "img": "ig-29-015-a.jpg", "verso": "ig-29-015-b.jpg"}
+  {"n": 69, "autores": ["Stanislaw Ponte Preta"], "interpretes": "Sérgio Porto", "titulo": "Stanislaw Ponte Preta por Sérgio Pôrto", "ano": "1968", "gravadora": "Festa", "codigo": "IG-29.015", "fmt": "7\"", "img": "ig-29-015-a.jpg", "verso": "ig-29-015-b.jpg"}
 ];
