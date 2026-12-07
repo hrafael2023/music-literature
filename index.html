@@ -73,6 +73,29 @@ button{font:inherit;color:inherit}
 .capa-num span{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
 @media (max-width:640px){.capa{grid-template-columns:minmax(0,1fr)}.capa-num{text-align:left}}
 
+/* sobre: botão abaixo do subtítulo e box com o livro de 1977 (capa em 3D que acompanha o mouse) */
+.sobre-btn{margin-top:20px;padding:8px 18px;border:1px solid var(--line);background:var(--paper);font-size:14px;font-weight:600;cursor:pointer}
+.sobre-btn:hover{border-color:var(--ink)}
+.sobre{width:min(880px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line);background:var(--paper);color:var(--ink);overflow:auto}
+.sobre::backdrop{background:rgba(10,15,13,.55);backdrop-filter:blur(2px)}
+.sobre-fecha{position:absolute;top:10px;right:10px;width:40px;height:40px;display:grid;place-items:center;padding:0;border:1px solid var(--line);background:var(--paper);font-size:22px;line-height:1;cursor:pointer;z-index:2}
+.sobre-fecha:hover{border-color:var(--ink)}
+.sobre-grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;padding:clamp(28px,4vw,48px)}
+.sobre-texto h2{margin:0 0 14px;font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.02em}
+.sobre-texto p{margin:0 0 12px;color:var(--ink-2);font-size:15.5px;line-height:1.6}
+.sobre-texto p:last-child{margin:18px 0 0;color:var(--ink)}
+.sobre-texto a{color:var(--accent);font-weight:600}
+.livro-cena{perspective:1100px;padding:12px 6px 22px}
+.livro{--rx:4deg;--ry:-16deg;position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.livro.segue{transition:transform .12s ease-out}
+.livro img{width:100%;border-radius:1px 3px 3px 1px;transform:translateZ(7px);box-shadow:0 18px 36px -12px var(--sombra-hover),0 4px 10px var(--sombra)}
+.livro::before{content:"";position:absolute;top:2px;bottom:2px;right:0;width:14px;transform:translateX(7px) rotateY(90deg);
+  background:repeating-linear-gradient(90deg,#f6f3ec 0 1px,#ddd7ca 1px 2px)}
+.livro::after{content:"";position:absolute;inset:0;transform:translateZ(-7px);background:#e8e5de;border-radius:3px 1px 1px 3px}
+.lombada{position:absolute;top:0;bottom:0;left:0;width:14px;transform:translateX(-7px) rotateY(-90deg);background:linear-gradient(90deg,#d9d5cc,#f3f1ec 45%,#d9d5cc)}
+@media (max-width:640px){.sobre-grid{grid-template-columns:minmax(0,1fr)}.livro-cena{width:170px;margin:0 auto}}
+@media (prefers-reduced-motion:reduce){.livro,.livro.segue{transition:none}}
+
 /* filtros: caixas com rótulo em versalete, como no Arquivo do brstamps */
 /* Ordenar: discreto, em uma linha ("ORDENAR  Mais antigo ▾"), sem caixa, como no brstamps */
 .vista{display:flex;align-items:center;gap:18px;margin:20px 0 24px}
@@ -197,6 +220,7 @@ button{font:inherit;color:inherit}
       <p class="rotulo">Discos de 7”, 10” e 12”</p>
       <h1>Discografia da<br>Literatura Brasileira</h1>
       <p class="sub">Discos com poemas, contos e peças em português, na voz dos próprios autores e de outros intérpretes.</p>
+      <button type="button" class="sobre-btn" id="sobre-abre" aria-haspopup="dialog">Sobre</button>
     </div>
     <div class="capa-num"><b id="total"></b><span id="total-rot">discos</span></div>
   </section>
@@ -240,9 +264,23 @@ button{font:inherit;color:inherit}
 </main>
 
 <footer class="rodape"><div class="wrap">
-  <span class="ver" title="Versão">v1.18 · 07/12/2026</span>
+  <span class="ver" title="Versão">v1.19 · 07/12/2026</span>
 </div></footer>
 
+<dialog class="sobre" id="sobre" aria-labelledby="sobre-tit">
+  <button type="button" class="sobre-fecha" id="sobre-fecha" aria-label="Fechar">×</button>
+  <div class="sobre-grid">
+    <div class="livro-cena"><div class="livro"><span class="lombada"></span><img src="livro.jpg" width="560" height="849" alt="Capa do livro Discografia da Literatura Brasileira, de Sebastião de Souza (Editora Cátedra / MEC, 1977)"></div></div>
+    <div class="sobre-texto">
+      <p class="rotulo">Sobre</p>
+      <h2 id="sobre-tit">Um livro de 1977</h2>
+      <p>Este projeto leva o nome e a ideia do livro <i>Discografia da Literatura Brasileira</i>, de Sebastião de Souza, publicado em 1977 pela Editora Cátedra em convênio com o MEC, com prefácio de Edson Nery da Fonseca.</p>
+      <p>O livro catalogou 66 discos literários: escritores como Jorge de Lima, Ascenso Ferreira e Manuel Bandeira dizendo os próprios poemas e trechos de prosa, e atores e declamadores dando voz a Machado de Assis, Olavo Bilac, João Cabral de Melo Neto, Vinicius de Moraes e muitos outros. Cada disco ganhou uma ficha com autor, título, gravadora, número, data, lados, tamanho e rotação; a literatura infantil, a popular e a folclórica ficaram de fora.</p>
+      <p>Quase cinquenta anos depois, este site continua o trabalho: reúne os discos do livro, acrescenta os que vieram depois ou escaparam ao catálogo, mostra a capa e a contracapa de cada um e segue sendo atualizado.</p>
+      <p>Conhece um disco que deveria estar aqui? Escreva para <a href="mailto:hrafaelfreitas@gmail.com">hrafaelfreitas@gmail.com</a>.</p>
+    </div>
+  </div>
+</dialog>
 <script src="discos.js"></script>
 <script>
 const state = {ord:"padrao", ano:"all", fmt:"all", pl:"all", grav:"all"};
@@ -494,6 +532,26 @@ function toggleTheme() {
 tg.addEventListener("click", toggleTheme);
 addEventListener("keydown", e => { if ((e.key === "c" || e.key === "C") && !e.metaKey && !e.ctrlKey && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) toggleTheme(); });
 syncTg();
+// Sobre: abre o box; a capa do livro inclina acompanhando o mouse
+const sobre = document.getElementById("sobre");
+const livro = sobre.querySelector(".livro");
+document.getElementById("sobre-abre").addEventListener("click", () => sobre.showModal());
+document.getElementById("sobre-fecha").addEventListener("click", () => sobre.close());
+sobre.addEventListener("click", e => { if (e.target === sobre) sobre.close(); });
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  sobre.addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") return;
+    const r = livro.getBoundingClientRect();
+    const x = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (innerWidth / 2.5)));
+    const y = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (innerHeight / 2.5)));
+    livro.classList.add("segue");
+    livro.style.setProperty("--ry", `${(x * 24).toFixed(2)}deg`);
+    livro.style.setProperty("--rx", `${(-y * 16).toFixed(2)}deg`);
+  });
+  const volta = () => { livro.classList.remove("segue"); livro.style.removeProperty("--ry"); livro.style.removeProperty("--rx"); };
+  sobre.addEventListener("pointerleave", volta);
+  sobre.addEventListener("close", volta);
+}
 </script>
 </body>
 </html>
