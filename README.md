@@ -13,6 +13,7 @@ outros intérpretes — site irmão do
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v1.20 | 07/12/2026 | Menu: "Música & Futebol Brasileiro" |
 | v1.19 | 07/12/2026 | Botão "Sobre": o livro de Sebastião de Souza (1977) que inspirou o projeto, com a capa em 3D |
 | v1.18 | 07/12/2026 | Novo nome: Discografia da Literatura Brasileira (no lugar de Música & Literatura) |
 | v1.17 | 07/12/2026 | Texto de apresentação: "em português, na voz dos próprios autores e de outros intérpretes" |
