@@ -138,11 +138,14 @@ button{font:inherit;color:inherit}
 .disco{display:flex;flex-direction:column;height:100%;margin:0}
 .disco-img{position:relative;display:block;aspect-ratio:1/1;background:var(--paper);transition:background .25s ease;perspective:1600px}
 /* capa e contracapa: duas faces de um mesmo cartão 3D; no mouse over ele gira e mostra o verso */
-.disco-capa{position:absolute;inset:9%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.45,.05,.2,1)}
+/* escala real dos discos: 12" ocupa 82% do quadro; 10" e 7" encolhem na proporção das polegadas */
+.disco-capa{--k:1;position:absolute;inset:calc(50% - 41% * var(--k));transform-style:preserve-3d;transition:transform .8s cubic-bezier(.45,.05,.2,1)}
 .disco-capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
   -webkit-backface-visibility:hidden;backface-visibility:hidden;
   filter:drop-shadow(0 8px 16px var(--sombra));transition:filter .35s ease}
 .disco-capa img.verso{transform:rotateY(180deg)}
+.disco-capa.pol-10{--k:calc(10 / 12)}
+.disco-capa.pol-7{--k:calc(7 / 12)}
 .disco:hover .disco-img{background:var(--tile)}
 .disco:hover .disco-capa{transform:scale(1.04)}
 .disco:hover .disco-capa.tem-verso,.disco-capa.tem-verso.virado{transform:rotateY(180deg) scale(1.04)}
@@ -232,7 +235,7 @@ button{font:inherit;color:inherit}
 
 <footer class="rodape"><div class="wrap">
   <span>Música &amp; Literatura · Herbert Freitas · Dados: <a id="planilha" href="#">planilha da Discografia da Literatura Brasileira</a><span id="atualizado"></span></span>
-  <span class="ver" title="Versão">v1.3 · 07/12/2026</span>
+  <span class="ver" title="Versão">v1.4 · 07/12/2026</span>
 </div></footer>
 
 <script src="discos.js"></script>
@@ -257,7 +260,7 @@ const det = (rot, v, cls = "") => v ? `<div><dt>${rot}</dt><dd class="${cls}">${
 DISCOS.forEach(d => {
   const li = document.createElement("li");
   li.innerHTML = `<figure class="disco">
-    <div class="disco-img"><div class="disco-capa${d.verso ? " tem-verso" : ""}"><img class="frente" src="capas/${d.img}" alt="Capa de ${esc(d.titulo)}, ${esc(d.nome)}" loading="lazy">${d.verso ? `<img class="verso" src="capas/${d.verso}" alt="Contracapa" loading="lazy">` : ""}</div></div>
+    <div class="disco-img"><div class="disco-capa pol-${parseInt(d.fmt) || 12}${d.verso ? " tem-verso" : ""}"><img class="frente" src="capas/${d.img}" alt="Capa de ${esc(d.titulo)}, ${esc(d.nome)}" loading="lazy">${d.verso ? `<img class="verso" src="capas/${d.verso}" alt="Contracapa" loading="lazy">` : ""}</div></div>
     <figcaption class="disco-info">
       <div class="disco-meta"><span class="disco-ano">${d.ano || "sem data"}</span><span class="disco-fmt">${d.fmt ? fmtTxt(d.fmt) : ""}</span></div>
       <p class="disco-jog">${nomeCartao(d)}</p>
