@@ -220,7 +220,7 @@ dialog.ficha[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-templat
 .ficha-conteudo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:0}
 .ficha-img{position:relative;min-height:0;background:var(--tile);perspective:2000px}
 /* a capa ocupa a área como no cartão: 12" maior, 10" e 7" menores; um clique vira para a contracapa */
-.ficha-capa{--k:1;position:absolute;inset:calc(50% - 40% * var(--k));transform-style:preserve-3d;transition:transform .8s cubic-bezier(.45,.05,.2,1)}
+.ficha-capa{--k:1;--sobe:0px;position:absolute;inset:calc(50% - 40% * var(--k) - var(--sobe)) calc(50% - 40% * var(--k)) calc(50% - 40% * var(--k) + var(--sobe));transform-style:preserve-3d;transition:transform .8s cubic-bezier(.45,.05,.2,1)}
 .ficha-capa.pol-10{--k:.88}
 .ficha-capa.pol-7{--k:.7}
 .ficha-capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-backface-visibility:hidden;backface-visibility:hidden;filter:drop-shadow(0 10px 24px var(--sombra-hover))}
@@ -228,7 +228,14 @@ dialog.ficha[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-templat
 .ficha-capa.tem-verso{cursor:pointer}
 .ficha-capa.virado{transform:rotateY(180deg)}
 .ficha-capa:focus-visible{outline:2px solid var(--accent);outline-offset:8px}
-.ficha-dica{position:absolute;left:0;right:64px;bottom:0;margin:0;padding:14px 18px;font-size:12px;color:var(--muted)}
+/* miniaturas de capa e contracapa embaixo da capa grande (só quando há contracapa) */
+.ficha-img.com-thumbs .ficha-capa{--sobe:38px}
+.ficha-thumbs{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:10px}
+.ficha-thumbs[hidden]{display:none}
+.ficha-thumbs button{width:52px;height:52px;padding:4px;border:1px solid var(--line);background:var(--paper);cursor:pointer;opacity:.6;transition:opacity .2s,border-color .2s}
+.ficha-thumbs button:hover{opacity:1}
+.ficha-thumbs button[aria-pressed="true"]{opacity:1;border-color:var(--ink)}
+.ficha-thumbs img{width:100%;height:100%;object-fit:contain}
 .ficha-corpo{padding:24px 32px 28px;overflow-y:auto;min-height:0}
 .ficha-dados{margin:0;display:grid;grid-template-columns:9.5em 1fr}
 .ficha-dados dt,.ficha-dados dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
@@ -286,7 +293,8 @@ dialog.tela-disco img{width:calc((100vw - 2 * max(24px,6vmin)) * .9);height:calc
 @media (max-width:560px){
   dialog.ficha{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0}
   .ficha-img{height:calc(42vh + 56px)}
-  .ficha-capa{inset:calc(50% - 40% * var(--k) - 28px) calc(50% - 40% * var(--k)) calc(50% - 40% * var(--k) + 28px)}
+  .ficha-capa{--sobe:28px}
+  .ficha-img.com-thumbs .ficha-capa{--sobe:38px}
   .ficha-corpo{padding:16px 18px 24px}
   .ficha-dados{grid-template-columns:8em 1fr}
   .ficha-dados dt,.ficha-dados dd,.ficha-faixas li{font-size:13.5px}
@@ -365,7 +373,7 @@ dialog.tela-disco img{width:calc((100vw - 2 * max(24px,6vmin)) * .9);height:calc
 </main>
 
 <footer class="rodape"><div class="wrap">
-  <span class="ver" title="Versão">v1.23 · 07/12/2026</span>
+  <span class="ver" title="Versão">v1.24 · 07/12/2026</span>
 </div></footer>
 
 <dialog class="sobre" id="sobre" aria-labelledby="sobre-tit">
@@ -407,7 +415,10 @@ dialog.tela-disco img{width:calc((100vw - 2 * max(24px,6vmin)) * .9);height:calc
   <div class="ficha-conteudo">
     <div class="ficha-img">
       <div class="ficha-capa"><img class="frente" alt="" decoding="async"><img class="verso" alt="" decoding="async"></div>
-      <p class="ficha-dica" aria-hidden="true"></p>
+      <div class="ficha-thumbs" hidden>
+        <button type="button" data-lado="capa" aria-label="Ver a capa" aria-pressed="true"><img alt=""></button>
+        <button type="button" data-lado="contracapa" aria-label="Ver a contracapa" aria-pressed="false"><img alt=""></button>
+      </div>
       <button class="ficha-tela" type="button" aria-label="Ver a capa em tela cheia" title="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
     </div>
     <div class="ficha-corpo">
@@ -719,7 +730,8 @@ function faixasHtml(d) {
 const fichaVira = v => {
   const virado = fichaCapa.classList.toggle("virado", v);
   if (fichaCapa.classList.contains("tem-verso")) fichaCapa.setAttribute("aria-label", virado ? "Mostrar a capa" : "Mostrar a contracapa");
-  fq(".ficha-dica").textContent = !fichaAtual || !fichaAtual.verso ? "" : virado ? "Clique para voltar à capa" : "Clique na capa para ver a contracapa";
+  fq('.ficha-thumbs [data-lado="capa"]').setAttribute("aria-pressed", String(!virado));
+  fq('.ficha-thumbs [data-lado="contracapa"]').setAttribute("aria-pressed", String(virado));
 };
 function fichaMostra(d) {
   fichaAtual = d;
@@ -733,6 +745,9 @@ function fichaMostra(d) {
   const fr = fq(".ficha-capa .frente"), vs = fq(".ficha-capa .verso");
   fr.src = "capas/" + d.img; fr.alt = `Capa de ${d.titulo}`;
   vs.hidden = !d.verso; if (d.verso) { vs.src = "capas/" + d.verso; vs.alt = `Contracapa de ${d.titulo}`; } else vs.removeAttribute("src");
+  fq(".ficha-img").classList.toggle("com-thumbs", !!d.verso);
+  fq(".ficha-thumbs").hidden = !d.verso;
+  if (d.verso) { fq('.ficha-thumbs [data-lado="capa"] img').src = "capas/" + d.img; fq('.ficha-thumbs [data-lado="contracapa"] img').src = "capas/" + d.verso; }
   fq(".ficha-rotulo").textContent = [[d.gravadora, d.codigo].filter(Boolean).join(" "), d.ano || "sem data"].filter(Boolean).join(" · ");
   fq("#ficha-titulo").textContent = d.titulo;
   const linhas = [
@@ -762,6 +777,7 @@ function fichaPasso(k) {
   if (n >= 0 && n < o.length) fichaMostra(o[n]);
 }
 fichaCapa.addEventListener("click", () => { if (fichaAtual && fichaAtual.verso) fichaVira(); });
+fq(".ficha-thumbs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) fichaVira(b.dataset.lado === "contracapa"); });
 fichaCapa.addEventListener("keydown", e => { if (fichaAtual && fichaAtual.verso && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); fichaVira(); } });
 fq(".ficha-fechar").addEventListener("click", () => ficha.close());
 fq(".ficha-ant").addEventListener("click", () => fichaPasso(-1));
