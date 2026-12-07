@@ -173,7 +173,7 @@ button{font:inherit;color:inherit}
 .rodape{border-top:1px solid var(--line);margin-top:24px}
 .rodape .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:24px;padding-bottom:40px;font-size:13px;color:var(--muted)}
 .rodape a:not(.ver){color:var(--ink-2);text-underline-offset:3px}
-.ver{color:var(--muted);text-decoration:none;font-family:var(--mono);font-size:12px}
+.ver{margin-left:auto;color:var(--muted);text-decoration:none;font-family:var(--mono);font-size:12px}
 .ver:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -235,8 +235,7 @@ button{font:inherit;color:inherit}
 </main>
 
 <footer class="rodape"><div class="wrap">
-  <span>Música &amp; Literatura · Herbert Freitas · Dados: <a id="planilha" href="#">planilha da Discografia da Literatura Brasileira</a><span id="atualizado"></span></span>
-  <span class="ver" title="Versão">v1.8 · 07/12/2026</span>
+  <span class="ver" title="Versão">v1.9 · 07/12/2026</span>
 </div></footer>
 
 <script src="discos.js"></script>
@@ -301,8 +300,6 @@ $("#grid-main").addEventListener("click", e => {
   } else if (p.classList.contains("disco-interp")) { delete p.dataset.aberto; cabeUm(d); }
   else { p.innerHTML = nomeCartao(d); delete p.dataset.aberto; }
 });
-$("#planilha").href = PLANILHA;
-if (ATUALIZADO) $("#atualizado").textContent = ` (atualizada em ${ATUALIZADO.split("-").reverse().join("/")})`;
 
 // combo de autores, em ordem alfabética ("Vários autores" no fim)
 const tally = {};

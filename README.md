@@ -13,6 +13,7 @@ Discos com poemas, contos e peças de escritores brasileiros — site irmão do
 | Versão | Data | Mudança |
 | v1.7 | 07/12/2026 | Depois do "+", um "−" no fim da lista volta ao resumo (autores e intérpretes) |
 | v1.8 | 07/12/2026 | O número de discos no alto à direita acompanha os filtros |
+| v1.9 | 07/12/2026 | Rodapé só com a versão e a data |
 | v1.6 | 07/12/2026 | Intérpretes em no máximo 2 linhas; o que não cabe vira "+ N intérpretes" |
 |---|---|---|
 | v1.5 | 07/12/2026 | Escala das capas: 7" a 70% e 10" a 88% do tamanho do 12" |
