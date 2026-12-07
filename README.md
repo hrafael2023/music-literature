@@ -1,4 +1,4 @@
-# Música & Literatura
+# Discografia da Literatura Brasileira
 
 Discos com poemas, contos e peças em português, na voz dos próprios autores e de
 outros intérpretes — site irmão do
@@ -13,6 +13,7 @@ outros intérpretes — site irmão do
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v1.18 | 07/12/2026 | Novo nome: Discografia da Literatura Brasileira (no lugar de Música & Literatura) |
 | v1.17 | 07/12/2026 | Texto de apresentação: "em português, na voz dos próprios autores e de outros intérpretes" |
 | v1.16 | 07/12/2026 | Texto de apresentação sem nacionalidade: "na voz dos próprios autores e de seus intérpretes" |
 | v1.15 | 07/12/2026 | Texto de apresentação: os autores não são todos brasileiros; os intérpretes, sim |
