@@ -1,1 +1,15 @@
-# music-literature
+# Música & Literatura
+
+Discos com poemas, contos e peças de escritores brasileiros — site irmão do
+[Música & Futebol](https://hrafael2023.github.io/music-football/), com a mesma estrutura
+(o autor no lugar do jogador).
+
+- `index.html` — página única, sem build.
+- `discos.js` e `capas/` — gerados por `scripts/gerar_site.py` (projeto *Discografia da
+  Literatura Brasileira*) a partir da planilha do Google. Não edite à mão.
+
+## Versões
+
+| Versão | Data | Mudança |
+|---|---|---|
+| v1.0 | 07/12/2026 | Primeira versão: 49 discos com capa, filtros Ano, Formato e Autor |
