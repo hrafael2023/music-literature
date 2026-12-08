@@ -13,6 +13,7 @@ outros intérpretes — site irmão do
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v1.31 | 08/12/2026 | Celular: título do topo numa linha só; filtros deixam de ficar presos no topo ao rolar (só o cabeçalho fica) |
 | v1.30 | 08/12/2026 | Celular: menu hamburger à esquerda; ao rolar, com os filtros presos no topo, o título aparece no cabeçalho em gradiente azul |
 | v1.29 | 07/12/2026 | No celular, os itens do cabeçalho ficam num menu hamburger à direita (como no brstamps) |
 | v1.28 | 07/12/2026 | Busca também pelo código do disco (com ou sem hífen, ponto e espaço) |
