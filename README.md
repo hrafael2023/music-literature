@@ -13,6 +13,7 @@ outros intérpretes — site irmão do
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v1.28 | 07/12/2026 | Busca também pelo código do disco (com ou sem hífen, ponto e espaço) |
 | v1.27 | 07/12/2026 | Contorno de foco do teclado mais fino (1px) |
 | v1.26 | 07/12/2026 | Tela cheia mantém a escala dos formatos (7", 10" e 12") |
 | v1.25 | 07/12/2026 | Sai o título "Um livro de 1977" do box Sobre |

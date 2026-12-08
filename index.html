@@ -334,7 +334,7 @@ dialog.tela-disco img.pol-7{--k:.7}
   </section>
 
   <form class="busca" role="search" onsubmit="return false">
-    <input type="search" id="f-q" placeholder="Busque por título, poema, autor ou intérprete" data-ph="Busque por título, poema, autor ou intérprete" aria-label="Buscar" autocomplete="off" enterkeyhint="search">
+    <input type="search" id="f-q" placeholder="Busque por título, poema, autor, intérprete ou código" data-ph="Busque por título, poema, autor, intérprete ou código" aria-label="Buscar" autocomplete="off" enterkeyhint="search">
   </form>
 
   <nav class="filtros" aria-label="Filtros">
@@ -376,7 +376,7 @@ dialog.tela-disco img.pol-7{--k:.7}
 </main>
 
 <footer class="rodape"><div class="wrap">
-  <span class="ver" title="Versão">v1.27 · 07/12/2026</span>
+  <span class="ver" title="Versão">v1.28 · 07/12/2026</span>
 </div></footer>
 
 <dialog class="sobre" id="sobre" aria-label="Sobre">
@@ -453,7 +453,7 @@ const VARIOS = "Vários autores";
 DISCOS.forEach(d => { d.lista = d.autores.length ? d.autores : [VARIOS]; d.nome = d.lista.join(" & "); });
 // busca: sem acentos e sem maiúsculas; procura em título, faixas (poemas), autores e intérpretes
 const norm = t => String(t).normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-DISCOS.forEach(d => { d.busca = " " + norm([d.titulo, ...d.lados.flat().filter(l => /^\d+\. /.test(l)).map(l => l.replace(/^\d+\. /, "")), ...d.autores, d.interpretes].join(" ")).replace(/[^\p{L}\p{N}]+/gu, " ") + " "; });
+DISCOS.forEach(d => { d.busca = " " + norm([d.titulo, ...d.lados.flat().filter(l => /^\d+\. /.test(l)).map(l => l.replace(/^\d+\. /, "")), ...d.autores, d.interpretes, d.codigo || ""].join(" ")).replace(/[^\p{L}\p{N}]+/gu, " ") + " " + norm(d.codigo || "").replace(/[^\p{L}\p{N}]+/gu, "") + " "; });
 // trechos entre aspas são buscados como palavras inteiras ("rio" não acha "Riograndense"); o resto, por pedaço de palavra
 function casaBusca(d) {
   const bruto = state.q.replace(/[“”„]/g, '"');
