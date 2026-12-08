@@ -44,7 +44,7 @@ img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 button{font:inherit;color:inherit}
 [hidden]{display:none!important}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
 
 /* topo */
@@ -134,7 +134,7 @@ button{font:inherit;color:inherit}
   font:inherit;font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   background:transparent no-repeat right 4px center/14px var(--seta)}
 .combo-botao:focus{outline:none}
-.combo-botao:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.combo-botao:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
 .combo-painel{position:absolute;z-index:30;top:100%;left:-1px;width:max(calc(100% + 2px),260px);padding:8px;
   background:var(--paper);border:1px solid var(--line);box-shadow:0 10px 30px var(--sombra-painel);cursor:default}
 .combo-filtro{width:100%;height:34px;margin-bottom:6px;padding:0 12px;border:1px solid var(--line);border-radius:0;
@@ -185,7 +185,7 @@ button{font:inherit;color:inherit}
 .disco:hover .disco-capa{transform:scale(1.04)}
 .disco:hover .disco-capa img{filter:drop-shadow(0 12px 22px var(--sombra-hover))}
 .disco{cursor:pointer}
-.disco-capa:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
+.disco-capa:focus-visible{outline:1px solid var(--accent);outline-offset:6px}
 .disco-info{border-top:1px solid var(--line);padding:16px 18px 20px;display:grid;gap:6px}
 .disco-meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
 .disco-ano{font-family:var(--mono);color:var(--ink-2)}
@@ -227,7 +227,7 @@ dialog.ficha[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-templat
 .ficha-capa img.verso{transform:rotateY(180deg)}
 .ficha-capa.tem-verso{cursor:pointer}
 .ficha-capa.virado{transform:rotateY(180deg)}
-.ficha-capa:focus-visible{outline:2px solid var(--accent);outline-offset:8px}
+.ficha-capa:focus-visible{outline:1px solid var(--accent);outline-offset:8px}
 /* miniaturas de capa e contracapa embaixo da capa grande (só quando há contracapa) */
 .ficha-img.com-thumbs .ficha-capa{--sobe:38px}
 .ficha-thumbs{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:10px}
@@ -376,7 +376,7 @@ dialog.tela-disco img.pol-7{--k:.7}
 </main>
 
 <footer class="rodape"><div class="wrap">
-  <span class="ver" title="Versão">v1.26 · 07/12/2026</span>
+  <span class="ver" title="Versão">v1.27 · 07/12/2026</span>
 </div></footer>
 
 <dialog class="sobre" id="sobre" aria-label="Sobre">
