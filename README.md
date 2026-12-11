@@ -13,6 +13,7 @@ outros intérpretes — site irmão do
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v1.34 | 10/12/2026 | Menu: "Discografia do Futebol Brasileiro" |
 | v1.33 | 08/12/2026 | Computador também com menu hamburger à esquerda e título no topo ao rolar (como no celular); o menu comporta mais itens |
 | v1.32 | 08/12/2026 | Filtros contextuais (como no brstamps): cada filtro só oferece o que existe com a busca e os outros filtros, com a contagem refeita |
 | v1.31 | 08/12/2026 | Celular: título do topo numa linha só; filtros deixam de ficar presos no topo ao rolar (só o cabeçalho fica) |
