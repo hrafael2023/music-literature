@@ -13,6 +13,7 @@ outros intérpretes — site irmão do
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v1.36 | 13/12/2026 | Capas de 7" maiores (80% do 12", antes 70%) e de 10" proporcionais (92%, antes 88%); 12" igual |
 | v1.35 | 13/12/2026 | Ficha: ao abrir, o foco fica na própria caixa e não marca mais o botão Compartilhar ao navegar com as setas |
 | v1.34 | 10/12/2026 | Menu: "Discografia do Futebol Brasileiro" |
 | v1.33 | 08/12/2026 | Computador também com menu hamburger à esquerda e título no topo ao rolar (como no celular); o menu comporta mais itens |
