@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem("ml-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brazilian Literature Discography</title>
+<meta name="description" content="Records of poems, short stories and plays in Portuguese, in the voices of the authors themselves and of other performers.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brazilian Literature Discography">
+<meta property="og:title" content="Brazilian Literature Discography">
+<meta property="og:description" content="Records of poems, short stories and plays in Portuguese, in the voices of the authors themselves and of other performers.">
+<meta property="og:url" content="https://hrafael2023.github.io/music-literature/en/">
+<meta property="og:image" content="https://hrafael2023.github.io/music-literature/og/site-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="pt-BR" href="https://hrafael2023.github.io/music-literature/">
+<link rel="alternate" hreflang="en" href="https://hrafael2023.github.io/music-literature/en/">
+<link rel="alternate" hreflang="x-default" href="https://hrafael2023.github.io/music-literature/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+<style>
+/* Discografia da Literatura Brasileira — mesma estrutura da Discografia do Futebol Brasileiro; visual baseado no design system do brstamps.org:
+   branco, fios finos, DM Sans; o peso visual fica com a capa. */
+:root{
+  --ink:#16201e;--ink-2:#3a4542;--muted:#6d7673;--line:#e2e5e1;
+  --paper:#ffffff;--tile:#f3f4f1;--accent:#0e6b4f;
+  --topo:rgba(255,255,255,.92);--sombra-painel:rgba(0,0,0,.08);--sombra:rgba(20,30,25,.18);--sombra-hover:rgba(20,30,25,.26);
+  --seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316201e' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --lupa:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316201e' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+  --max:1360px;--gutter:clamp(16px,3vw,32px);
+  --font:"DM Sans","Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e9ecea;--ink-2:#c3cac7;--muted:#8e9894;--line:#2b3330;
+  --paper:#111715;--tile:#1a211f;--accent:#5fc9a0;
+  --topo:rgba(17,23,21,.9);--sombra-painel:rgba(0,0,0,.45);--sombra:rgba(0,0,0,.45);--sombra-hover:rgba(0,0,0,.6);
+  --seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9ecea' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --lupa:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9ecea' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ink:#e9ecea;--ink-2:#c3cac7;--muted:#8e9894;--line:#2b3330;
+  --paper:#111715;--tile:#1a211f;--accent:#5fc9a0;
+  --topo:rgba(17,23,21,.9);--sombra-painel:rgba(0,0,0,.45);--sombra:rgba(0,0,0,.45);--sombra-hover:rgba(0,0,0,.6);
+  --seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9ecea' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --lupa:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9ecea' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+  color-scheme:dark}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--font);font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:var(--topo);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.topo .wrap{display:flex;align-items:center;gap:24px;height:60px}
+.tema-btn{margin-left:auto;flex-shrink:0;width:40px;height:40px;display:grid;place-items:center;padding:0;border:1px solid var(--line);background:var(--paper);cursor:pointer}
+.tema-btn:hover{border-color:var(--ink)}
+.tema-btn svg{width:18px;height:18px;transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.tema-btn[aria-pressed="true"] svg{transform:rotate(180deg)}
+/* idioma (como no brstamps): PT/EN no topo, com a lista Português/English */
+.idioma{position:relative;margin-left:auto;flex-shrink:0}
+.idioma + .tema-btn{margin-left:0}
+.idioma-botao{height:40px;padding:0 30px 0 12px;border:1px solid var(--line);border-radius:0;background:var(--paper) no-repeat right 10px center/13px var(--seta);
+  font:inherit;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer}
+.idioma-botao:hover,.idioma-botao[aria-expanded="true"]{border-color:var(--ink)}
+.idioma-painel{position:absolute;z-index:30;right:0;top:calc(100% + 8px);width:180px;padding:8px;background:var(--paper);border:1px solid var(--line);box-shadow:0 10px 30px var(--sombra-painel)}
+.idioma-painel a{display:block;padding:7px 10px;font-size:13.5px;color:var(--ink);text-decoration:none}
+.idioma-painel a:hover,.idioma-painel a:focus-visible{background:var(--tile);outline:none}
+.idioma-painel a[aria-current]{font-weight:700}
+/* menu: os itens do cabeçalho num menu hamburger, à esquerda (como no brstamps); cabe qualquer número de itens */
+.menu-movel{order:-2}
+.menu-movel summary{list-style:none;width:40px;height:40px;display:grid;place-content:center;gap:4px;border:1px solid var(--line);background:var(--paper);cursor:pointer}
+.menu-movel summary::-webkit-details-marker{display:none}
+.menu-movel summary:hover,.menu-movel[open] summary{border-color:var(--ink)}
+.menu-movel summary span{display:block;width:18px;height:2px;background:var(--ink)}
+.menu-movel nav{position:absolute;left:0;right:0;top:60px;display:flex;flex-direction:column;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 18px 30px var(--sombra-painel)}
+.menu-movel nav a{padding:16px var(--gutter);border-top:1px solid var(--line);font-size:16px;color:var(--ink);text-decoration:none}
+.menu-movel nav a[aria-current]{font-weight:700}
+/* título no topo: aparece quando o título da home sai da tela, sob o cabeçalho */
+.topo-titulo{display:block;order:-1;min-width:0;font-weight:700;font-size:min(20px,calc((100vw - 214px) / 16.4));line-height:1.2;letter-spacing:-.03em;text-decoration:none;white-space:nowrap;
+  background:linear-gradient(90deg,#002776 0%,#1f5fbf 50%,#00a39a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.topo.com-titulo .topo-titulo{opacity:1;visibility:visible}
+.topo .wrap{position:relative;gap:12px}
+@media (min-width:641px){.menu-movel nav{left:var(--gutter);right:auto;width:340px;border:1px solid var(--line)}.menu-movel nav a:first-child{border-top:0}}
+
+/* capa */
+.capa{border:1px solid var(--line);margin-top:16px;padding:clamp(28px,5vw,56px) clamp(20px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px}
+.rotulo{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.capa h1{margin:0;font-weight:700;line-height:.9;font-size:clamp(44px,7vw,96px);letter-spacing:-.045em;
+  width:fit-content;max-width:100%;padding-bottom:.08em;
+  background:linear-gradient(90deg,#002776 0%,#1f5fbf 50%,#00a39a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.capa p.sub{margin:16px 0 0;color:var(--ink-2);font-size:17px;max-width:46ch}
+.capa-num{text-align:right}
+.capa-num b{display:block;font-size:clamp(40px,5vw,64px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.capa-num span{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+@media (max-width:640px){.capa{grid-template-columns:minmax(0,1fr)}.capa-num{text-align:left}}
+
+/* sobre: botão abaixo do subtítulo e box com o livro de 1977 (capa em 3D que acompanha o mouse) */
+.sobre-btn{margin-top:20px;padding:8px 18px;border:1px solid var(--line);background:var(--paper);font-size:14px;font-weight:600;cursor:pointer}
+.sobre-btn:hover{border-color:var(--ink)}
+.sobre{width:min(880px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line);background:var(--paper);color:var(--ink);overflow:auto}
+.sobre::backdrop{background:rgba(10,15,13,.55);backdrop-filter:blur(2px)}
+.sobre-fecha{position:absolute;top:10px;right:10px;width:40px;height:40px;display:grid;place-items:center;padding:0;border:1px solid var(--line);background:var(--paper);font-size:22px;line-height:1;cursor:pointer;z-index:2}
+.sobre-fecha:hover{border-color:var(--ink)}
+.sobre-grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;padding:clamp(28px,4vw,48px)}
+.sobre-texto h2{margin:0 0 14px;font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.02em}
+.sobre-texto p{margin:0 0 12px;color:var(--ink-2);font-size:15.5px;line-height:1.6}
+.sobre-texto p:last-child{margin:18px 0 0;color:var(--ink)}
+.sobre-texto a{color:var(--accent);font-weight:600}
+.livro-cena{perspective:1100px;padding:12px 6px 22px}
+.livro{--rx:0deg;--ry:0deg;position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.livro.segue{transition:transform .12s ease-out}
+.livro img{width:100%;border-radius:1px 3px 3px 1px;transform:translateZ(7px);box-shadow:0 18px 36px -12px var(--sombra-hover),0 4px 10px var(--sombra)}
+.livro::before{content:"";position:absolute;top:2px;bottom:2px;right:0;width:14px;transform:translateX(7px) rotateY(90deg);
+  background:repeating-linear-gradient(90deg,#f6f3ec 0 1px,#ddd7ca 1px 2px)}
+.livro::after{content:"";position:absolute;inset:0;transform:translateZ(-7px);background:#e8e5de;border-radius:3px 1px 1px 3px}
+.lombada{position:absolute;top:0;bottom:0;left:0;width:14px;transform:translateX(-7px) rotateY(-90deg);background:linear-gradient(90deg,#d9d5cc,#f3f1ec 45%,#d9d5cc)}
+@media (max-width:640px){.sobre-grid{grid-template-columns:minmax(0,1fr)}.livro-cena{width:170px;margin:0 auto}}
+@media (prefers-reduced-motion:reduce){.livro,.livro.segue{transition:none}}
+
+/* busca por texto, acima dos filtros, como a do Arquivo do brstamps */
+.busca{display:flex;border:1px solid var(--line);margin:28px 0 0}
+.busca input{width:100%;min-height:64px;padding:0 24px 0 56px;border:0;border-radius:0;font:inherit;font-size:17px;color:var(--ink);
+  background:var(--paper) no-repeat 22px 50%/20px var(--lupa);-webkit-appearance:none;appearance:none}
+.busca input:focus{outline:none;background-color:var(--tile)}
+.busca input::placeholder{color:var(--muted);opacity:1}
+@media (max-width:640px){.busca input{min-height:54px;font-size:16px;padding-left:48px;background-position:18px 50%}}
+/* filtros: caixas com rótulo em versalete, como no Arquivo do brstamps */
+/* Ordenar: discreto, em uma linha ("ORDENAR  Mais antigo ▾"), sem caixa, como no brstamps */
+.vista{display:flex;align-items:center;gap:18px;margin:20px 0 24px}
+.ordenar{position:relative;display:inline-flex;align-items:center;gap:10px}
+.ordenar>.rot{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ordenar select,.ordenar .combo-botao{width:auto;height:30px;padding:0 22px 0 0;border:0;border-radius:0;cursor:pointer;
+  font:inherit;font-size:14px;font-weight:600;color:var(--ink);-webkit-appearance:none;appearance:none;
+  background:transparent no-repeat right 2px center/14px var(--seta)}
+.ordenar select:focus{outline:none}
+.ordenar .combo-painel{top:calc(100% + 6px);left:-8px;width:220px}
+.filtros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);margin:16px 0 0;position:sticky;top:60px;z-index:10;background:var(--paper)}
+/* no celular os filtros não ficam presos no topo: só o cabeçalho fica, e sobra espaço para os discos */
+@media (max-width:640px){.filtros{position:static}}
+.filtros label{display:block;padding:10px 16px 12px;border-left:1px solid var(--line)}
+.filtros label:first-child{border-left:0}
+.filtros label:focus-within{background:var(--tile)}
+.filtros span.rot{display:block;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.filtros select{width:100%;height:30px;padding:0 24px 0 0;border:0;border-radius:0;cursor:pointer;
+  font:inherit;font-size:14px;font-weight:500;color:var(--ink);
+  -webkit-appearance:none;appearance:none;background:transparent no-repeat right 4px center/14px var(--seta)}
+.filtros select:focus{outline:none}
+.filtros select option{background:var(--paper);color:var(--ink)}
+/* combo do computador (como no brstamps): botão + painel com lista; o select fica escondido e guarda o valor */
+.filtros label.com-combo{position:relative}
+.filtros label.aberto{background:var(--tile)}
+.com-combo select{display:none}
+.combo-botao{display:block;width:100%;height:30px;padding:0 24px 0 0;border:0;border-radius:0;text-align:left;cursor:pointer;
+  font:inherit;font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  background:transparent no-repeat right 4px center/14px var(--seta)}
+.combo-botao:focus{outline:none}
+.combo-botao:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
+.combo-painel{position:absolute;z-index:30;top:100%;left:-1px;width:max(calc(100% + 2px),260px);padding:8px;
+  background:var(--paper);border:1px solid var(--line);box-shadow:0 10px 30px var(--sombra-painel);cursor:default}
+.combo-filtro{width:100%;height:34px;margin-bottom:6px;padding:0 12px;border:1px solid var(--line);border-radius:0;
+  font:inherit;font-size:13px;color:var(--ink);background:var(--paper);-webkit-appearance:none;appearance:none}
+.combo-filtro:focus{outline:none;border-color:var(--ink)}
+.combo-filtro::placeholder{color:var(--muted)}
+.combo-lista{max-height:280px;overflow-y:auto;overscroll-behavior:contain}
+.combo-op{display:flex;justify-content:space-between;gap:12px;width:100%;padding:7px 10px;border:0;background:none;text-align:left;
+  font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer}
+.combo-op:hover,.combo-op:focus-visible{background:var(--tile);outline:none}
+.combo-op[aria-selected="true"]{font-weight:700}
+.combo-op.fora{display:none}
+.combo-n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.combo-nada{padding:7px 10px;font-size:13px;color:var(--muted)}
+/* × para voltar a "Todos" quando há um valor (no lugar da seta) */
+.limpa-campo{position:absolute;right:12px;bottom:16px;z-index:1;width:22px;height:22px;padding:0;border:0;border-radius:50%;
+  background:none;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;display:none;place-items:center}
+.limpa-campo:hover{color:var(--ink);background:var(--line)}
+.com-combo.tem-valor .limpa-campo{display:grid}
+.com-combo.tem-valor .combo-botao{background-image:none}
+@media (max-width:640px){
+  .filtros{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filtros label:nth-child(odd){border-left:0}
+  .filtros label:nth-child(n+3){border-top:1px solid var(--line)}
+}
+
+/* seções */
+.secao{margin:0 0 64px}
+.secao h2{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+.secao p.desc{margin:4px 0 14px;font-size:14px;color:var(--ink-2)}
+
+/* grade com fios: 3 colunas no computador */
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);margin:0;padding:0;list-style:none}
+.grade>li{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+@media (max-width:800px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.disco{display:flex;flex-direction:column;height:100%;margin:0}
+.disco-img{position:relative;display:block;aspect-ratio:1/1;background:var(--paper);transition:background .25s ease;perspective:1600px}
+/* capa e contracapa: duas faces de um mesmo cartão 3D; no mouse over ele gira e mostra o verso */
+/* escala das capas: 12" ocupa 82% do quadro; 10" = 90,5% e 7" = 76,3% do tamanho do 12" (7" com 200px na grade do computador) */
+.disco-capa{--k:1;position:absolute;inset:calc(50% - 41% * var(--k));transform-style:preserve-3d;transition:transform .8s cubic-bezier(.45,.05,.2,1)}
+.disco-capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;
+  filter:drop-shadow(0 8px 16px var(--sombra));transition:filter .35s ease}
+.disco-capa img.verso{transform:rotateY(180deg)}
+.disco-capa.pol-10{--k:.905}
+.disco-capa.pol-7{--k:.763}
+.disco:hover .disco-img{background:var(--tile)}
+.disco:hover .disco-capa{transform:scale(1.04)}
+.disco:hover .disco-capa img{filter:drop-shadow(0 12px 22px var(--sombra-hover))}
+.disco{cursor:pointer}
+.disco-capa:focus-visible{outline:1px solid var(--accent);outline-offset:6px}
+.disco-info{border-top:1px solid var(--line);padding:16px 18px 20px;display:grid;gap:6px}
+.disco-meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
+.disco-ano{font-family:var(--mono);color:var(--ink-2)}
+.disco-fmt{text-transform:uppercase;letter-spacing:.1em;font-size:10.5px;font-weight:600}
+.disco-jog{margin:0;font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.mais-autores{padding:0;border:0;background:none;font:inherit;font-weight:500;color:var(--accent);cursor:pointer;white-space:nowrap}
+.menos-nomes{padding:0 4px;border:0;background:none;font:inherit;font-weight:600;color:var(--accent);cursor:pointer}
+.mais-autores:hover,.menos-nomes:hover{text-decoration:underline;text-underline-offset:3px}
+.disco-tit{margin:0;font-size:13px;color:var(--ink-2);line-height:1.4}
+.disco-det{margin:4px 0 0;padding:0;display:grid;gap:3px;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.disco-det div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px}
+.disco-sel{margin:2px 0 0;font-size:12px;color:var(--muted);line-height:1.4}
+.disco-sel .disco-cod{font-family:var(--mono)}
+.disco-det dt{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding-top:2px}
+.disco-det dd{margin:0;color:var(--ink-2)}
+.disco-cod{font-family:var(--mono);font-size:12px}
+@media (max-width:520px){.disco-info{padding:12px 12px 16px}.disco-jog{font-size:15px}}
+
+.vazio{border:1px solid var(--line);padding:40px 24px;color:var(--muted);margin:0 0 64px}
+
+/* ---------- ficha do disco (box), como a do brstamps ---------- */
+dialog.ficha{width:min(1120px,calc(100vw - 32px));height:min(820px,calc(100dvh - 32px));max-width:none;max-height:calc(100dvh - 32px);
+  padding:0;overflow:hidden;border:1px solid var(--line);background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(10,20,15,.25)}
+dialog.ficha:focus{outline:none}
+dialog.ficha::backdrop{background:rgba(14,22,20,.55);backdrop-filter:blur(3px)}
+/* topo e rodapé fixos; só o conteúdo do meio rola */
+dialog.ficha[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;animation:abre .22s ease-out}
+@keyframes abre{from{opacity:0;transform:translateY(8px)}}
+.ficha-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:18px 16px 16px 28px;border-bottom:1px solid var(--line);background:var(--paper)}
+.ficha-topo>div:first-child{min-width:0}
+.ficha-topo .rotulo{margin:0 0 6px}
+.ficha-topo h2{margin:0;font-size:24px;line-height:1.2;letter-spacing:-.02em;font-weight:700}
+.ficha-conteudo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:0}
+.ficha-img{position:relative;min-height:0;background:var(--tile);perspective:2000px}
+/* a capa ocupa a área como no cartão: 12" maior, 10" e 7" menores; um clique vira para a contracapa */
+.ficha-capa{--k:1;--sobe:0px;position:absolute;inset:calc(50% - 40% * var(--k) - var(--sobe)) calc(50% - 40% * var(--k)) calc(50% - 40% * var(--k) + var(--sobe));transform-style:preserve-3d;transition:transform .8s cubic-bezier(.45,.05,.2,1)}
+.ficha-capa.pol-10{--k:.905}
+.ficha-capa.pol-7{--k:.763}
+.ficha-capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-backface-visibility:hidden;backface-visibility:hidden;filter:drop-shadow(0 10px 24px var(--sombra-hover))}
+.ficha-capa img.verso{transform:rotateY(180deg)}
+.ficha-capa.tem-verso{cursor:pointer}
+.ficha-capa.virado{transform:rotateY(180deg)}
+.ficha-capa:focus-visible{outline:1px solid var(--accent);outline-offset:8px}
+/* miniaturas de capa e contracapa embaixo da capa grande (só quando há contracapa) */
+.ficha-img.com-thumbs .ficha-capa{--sobe:38px}
+.ficha-thumbs{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:10px}
+.ficha-thumbs[hidden]{display:none}
+.ficha-thumbs button{width:52px;height:52px;padding:4px;border:1px solid var(--line);background:var(--paper);cursor:pointer;opacity:.6;transition:opacity .2s,border-color .2s}
+.ficha-thumbs button:hover{opacity:1}
+.ficha-thumbs button[aria-pressed="true"]{opacity:1;border-color:var(--ink)}
+.ficha-thumbs img{width:100%;height:100%;object-fit:contain}
+.ficha-corpo{padding:24px 32px 28px;overflow-y:auto;min-height:0}
+.ficha-dados{margin:0;display:grid;grid-template-columns:9.5em 1fr}
+.ficha-dados dt,.ficha-dados dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.ficha-dados dt{color:var(--muted);padding-right:12px}
+.ficha-dados dd{color:var(--ink);overflow-wrap:anywhere}
+.ficha-dados .disco-cod{font-size:13px}
+.ficha-faixas h3{margin:28px 0 4px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ficha-faixas ol{margin:0;padding:0;list-style:none}
+.ficha-faixas li{display:grid;grid-template-columns:2.2em minmax(0,1fr);padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.45}
+.ficha-faixas .num{color:var(--muted);font-variant-numeric:tabular-nums}
+.ficha-faixas .cred{color:var(--muted)}
+.ficha-faixas .sem{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.ficha-rodape{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line);background:var(--paper)}
+.ficha-rodape button{height:42px;padding:0 18px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:14px;font-weight:600}
+.ficha-rodape button:hover:not(:disabled){border-color:var(--ink)}
+.ficha-rodape button:disabled{opacity:.3;cursor:default}
+.ficha-contador{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ficha-fechar{flex:none;width:40px;height:40px;display:grid;place-items:center;padding:0;cursor:pointer;font-size:22px;line-height:1;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.ficha-fechar:hover{border-color:var(--ink)}
+/* compartilhar: ao lado do fechar; abre o painel do sistema (celular) ou a lista de redes */
+.ficha-acoes{flex:none;display:flex;gap:8px}
+.compartilha{position:relative}
+.ficha-compartilhar{height:40px;padding:0 14px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:14px;font-weight:600}
+.ficha-compartilhar:hover,.ficha-compartilhar[aria-expanded="true"]{border-color:var(--ink)}
+.ficha-compartilhar svg,.ficha-tela svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square}
+.compartilha-painel{position:absolute;z-index:20;top:calc(100% + 8px);right:0;width:200px;padding:6px;display:grid;background:var(--paper);border:1px solid var(--line);box-shadow:0 10px 30px var(--sombra-painel)}
+.compartilha-painel[hidden]{display:none}
+.compartilha-painel a,.compartilha-painel button{display:block;padding:9px 12px;text-align:left;font:inherit;font-size:14px;color:var(--ink);text-decoration:none;background:none;border:0;cursor:pointer}
+.compartilha-painel a:hover,.compartilha-painel button:hover{background:var(--tile)}
+.compartilha-copiar{border-bottom:1px solid var(--line)!important;margin-bottom:4px}
+/* tela cheia: canto inferior direito da área da capa */
+.ficha-tela{position:absolute;right:12px;bottom:12px;z-index:1;width:40px;height:40px;display:grid;place-items:center;padding:0;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.ficha-tela:hover{border-color:var(--ink)}
+dialog.tela-disco{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--tile);color:var(--ink)}
+dialog.tela-disco[open]{display:grid;place-items:center;animation:abre .18s ease-out}
+dialog.tela-disco::backdrop{background:var(--tile)}
+/* tela cheia mantém a escala dos formatos, como na grade e na ficha: 12" maior, 10" e 7" menores */
+dialog.tela-disco img{--k:1;width:calc((100vw - 2 * max(24px,6vmin)) * .9 * var(--k));height:calc((100dvh - 2 * max(24px,6vmin)) * .9 * var(--k));object-fit:contain;filter:drop-shadow(0 10px 24px var(--sombra-hover))}
+@media (min-width:821px){dialog.tela-disco img{width:calc(80vw * var(--k));height:calc(84dvh * var(--k))}}
+dialog.tela-disco img.pol-10{--k:.905}
+dialog.tela-disco img.pol-7{--k:.763}
+.tela-fechar{position:fixed;top:16px;right:16px}
+@media (max-width:820px){
+  .ficha-conteudo{display:block;overflow-y:auto}
+  .ficha-img{height:50vh}
+  .ficha-corpo{overflow:visible;padding:20px}
+  .ficha-topo{padding:14px 12px 12px 20px}
+  /* altura fixa (rótulo em 1 linha, título em 2): a capa não pula de lugar ao navegar */
+  .ficha-topo .rotulo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ficha-topo h2{font-size:19px;height:2.4em;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+  .ficha-rodape{padding:10px 12px}
+  .ficha-rodape button{padding:0 14px}
+}
+@media (max-width:640px){
+  .ficha-compartilhar{width:40px;padding:0;justify-content:center}
+  .ficha-compartilhar span{display:none}
+}
+@media (max-width:560px){
+  dialog.ficha{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0}
+  .ficha-img{height:calc(42vh + 56px)}
+  .ficha-capa{--sobe:28px}
+  .ficha-img.com-thumbs .ficha-capa{--sobe:38px}
+  .ficha-corpo{padding:16px 18px 24px}
+  .ficha-dados{grid-template-columns:8em 1fr}
+  .ficha-dados dt,.ficha-dados dd,.ficha-faixas li{font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){.ficha-capa{transition:none}dialog.ficha[open],dialog.tela-disco[open]{animation:none}}
+
+/* rodapé */
+.rodape{border-top:1px solid var(--line);margin-top:24px}
+.rodape .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:24px;padding-bottom:40px;font-size:13px;color:var(--muted)}
+.rodape a:not(.ver){color:var(--ink-2);text-underline-offset:3px}
+.ver{margin-left:auto;color:var(--muted);text-decoration:none;font-family:var(--mono);font-size:12px}
+.ver:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topo"><div class="wrap">
+  <a class="topo-titulo" href="#" aria-hidden="true" tabindex="-1">Brazilian Literature Discography</a>
+  <details class="menu-movel">
+    <summary aria-label="Open menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="Main">
+      <a href="https://hrafael2023.github.io/music-football/en/">Brazilian Football Discography</a>
+      <a href="./" aria-current="page">Brazilian Literature Discography</a>
+    </nav>
+  </details>
+  <div class="idioma">
+    <button class="idioma-botao" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language: English">EN</button>
+    <div class="idioma-painel" role="group" aria-label="Language" hidden><a lang="pt" hreflang="pt-BR" href="../">Português</a><a lang="en" hreflang="en" href="./" aria-current="true">English</a></div>
+  </div>
+  <button class="tema-btn" type="button" aria-pressed="false" aria-label="Toggle light and dark mode" title="Light/dark mode (C)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>
+</div></header>
+
+<main class="wrap">
+  <section class="capa">
+    <div>
+      <p class="rotulo">7”, 10” and 12” records</p>
+      <h1>Brazilian Literature<br>Discography</h1>
+      <p class="sub">Records of poems, short stories and plays in Portuguese, in the voices of the authors themselves and of other performers.</p>
+      <button type="button" class="sobre-btn" id="sobre-abre" aria-haspopup="dialog">About</button>
+    </div>
+    <div class="capa-num"><b id="total"></b><span id="total-rot">records</span></div>
+  </section>
+
+  <form class="busca" role="search" onsubmit="return false">
+    <input type="search" id="f-q" placeholder="Search by title, poem, author, performer or catalog number" data-ph="Search by title, poem, author, performer or catalog number" aria-label="Search" autocomplete="off" enterkeyhint="search">
+  </form>
+
+  <nav class="filtros" aria-label="Filters">
+    <label><span class="rot">Year</span>
+      <select id="f-ano"><option value="all">All</option></select>
+    </label>
+    <label><span class="rot">Format</span>
+      <select id="f-fmt">
+        <option value="all">All</option>
+        <option value='7"'>7”</option>
+        <option value='10"'>10”</option>
+        <option value='12"'>12”</option>
+      </select>
+    </label>
+    <label><span class="rot">Author</span>
+      <select id="f-pl"><option value="all">All</option></select>
+    </label>
+    <label><span class="rot">Label</span>
+      <select id="f-grav"><option value="all">All</option></select>
+    </label>
+  </nav>
+
+  <div class="vista">
+    <label class="ordenar"><span class="rot">Sort</span>
+      <select id="f-ord">
+        <option value="padrao" hidden>Select</option>
+        <option value="antigo">Oldest</option>
+        <option value="recente">Newest</option>
+        <option value="alfa">Alphabetical</option>
+      </select>
+    </label>
+  </div>
+
+  <section class="secao" id="sec-main" aria-label="Records by authors">
+    <ul class="grade" id="grid-main"></ul>
+  </section>
+
+  <p class="vazio" id="empty" hidden>No records match this search and these filters.</p>
+</main>
+
+<footer class="rodape"><div class="wrap">
+  <span class="ver" title="Version">v1.39 · 14/12/2026</span>
+</div></footer>
+
+<dialog class="sobre" id="sobre" aria-label="About">
+  <button type="button" class="sobre-fecha" id="sobre-fecha" aria-label="Close">×</button>
+  <div class="sobre-grid">
+    <div class="livro-cena"><div class="livro"><span class="lombada"></span><img src="../livro.webp" width="560" height="849" alt="Cover of the book Discografia da Literatura Brasileira, by Sebastião de Souza (Editora Cátedra / MEC, 1977)"></div></div>
+    <div class="sobre-texto">
+      <p class="rotulo">About</p>
+      <p>This project takes its name and its idea from the book <i>Discografia da Literatura Brasileira</i> (Discography of Brazilian Literature), by Sebastião de Souza, published in 1977 by Editora Cátedra in partnership with Brazil’s Ministry of Education (MEC), with a preface by Edson Nery da Fonseca.</p>
+      <p>The book catalogued 66 literary records: writers such as Jorge de Lima, Ascenso Ferreira and Manuel Bandeira reading their own poems and prose, and actors and reciters giving voice to Machado de Assis, Olavo Bilac, João Cabral de Melo Neto, Vinicius de Moraes and many others. Each record got an entry with author, title, label, number, date, sides, size and speed; children’s, popular and folk literature were left out.</p>
+      <p>Almost fifty years later, this site carries on the work: it gathers the records from the book, adds those that came later or escaped the catalog, shows the front and back cover of each one, and keeps being updated.</p>
+      <p>Know a record that should be here? Write to <a href="mailto:hrafaelfreitas@gmail.com">hrafaelfreitas@gmail.com</a>.</p>
+    </div>
+  </div>
+</dialog>
+<dialog class="ficha" aria-labelledby="ficha-titulo" tabindex="-1">
+  <div class="ficha-topo">
+    <div>
+      <p class="rotulo ficha-rotulo"></p>
+      <h2 id="ficha-titulo"></h2>
+    </div>
+    <div class="ficha-acoes">
+      <div class="compartilha">
+        <button class="ficha-compartilhar" type="button" aria-haspopup="true" aria-expanded="false" title="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button>
+        <div class="compartilha-painel" hidden>
+          <button type="button" class="compartilha-copiar">Copy link</button>
+          <a data-rede="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+          <a data-rede="facebook" target="_blank" rel="noopener">Facebook</a>
+          <a data-rede="x" target="_blank" rel="noopener">X</a>
+          <a data-rede="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+          <a data-rede="pinterest" target="_blank" rel="noopener">Pinterest</a>
+          <a data-rede="email">Email</a>
+        </div>
+      </div>
+      <button class="ficha-fechar" type="button" aria-label="Close">×</button>
+    </div>
+  </div>
+  <div class="ficha-conteudo">
+    <div class="ficha-img">
+      <div class="ficha-capa"><img class="frente" alt="" decoding="async"><img class="verso" alt="" decoding="async"></div>
+      <div class="ficha-thumbs" hidden>
+        <button type="button" data-lado="capa" aria-label="Show the front cover" aria-pressed="true"><img alt=""></button>
+        <button type="button" data-lado="contracapa" aria-label="Show the back cover" aria-pressed="false"><img alt=""></button>
+      </div>
+      <button class="ficha-tela" type="button" aria-label="View the cover full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+    </div>
+    <div class="ficha-corpo">
+      <dl class="ficha-dados"></dl>
+      <div class="ficha-faixas"></div>
+    </div>
+  </div>
+  <div class="ficha-rodape">
+    <button class="ficha-ant" type="button" aria-label="Previous record"><span aria-hidden="true">←</span> Previous</button>
+    <span class="ficha-contador" aria-live="polite"></span>
+    <button class="ficha-prox" type="button" aria-label="Next record">Next <span aria-hidden="true">→</span></button>
+  </div>
+</dialog>
+<dialog class="tela-disco" aria-label="Cover in full screen">
+  <img alt="" decoding="async">
+  <button class="tela-fechar ficha-fechar" type="button" aria-label="Close full screen">×</button>
+</dialog>
+<script src="../discos.js"></script>
+<script>
+const state = {q:"", ord:"padrao", ano:"all", fmt:"all", pl:"all", grav:"all"};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtTxt = f => f.replace('"', "”");
+
+$("#total").textContent = DISCOS.length;
+
+// cartões
+// autores: um disco com dois autores conta para cada um; sem autor individual = "Vários autores"
+const VARIOS = "Various authors";
+DISCOS.forEach(d => { d.lista = d.autores.length ? d.autores : [VARIOS]; d.nome = d.lista.join(" & "); });
+// busca: sem acentos e sem maiúsculas; procura em título, faixas (poemas), autores e intérpretes
+const norm = t => String(t).normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+DISCOS.forEach(d => { d.busca = " " + norm([d.titulo, ...d.lados.flat().filter(l => /^\d+\. /.test(l)).map(l => l.replace(/^\d+\. /, "")), ...d.autores, d.interpretes, d.codigo || ""].join(" ")).replace(/[^\p{L}\p{N}]+/gu, " ") + " " + norm(d.codigo || "").replace(/[^\p{L}\p{N}]+/gu, "") + " "; });
+// trechos entre aspas são buscados como palavras inteiras ("rio" não acha "Riograndense"); o resto, por pedaço de palavra
+function casaBusca(d) {
+  const bruto = state.q.replace(/[“”„]/g, '"');
+  const exatos = [...bruto.matchAll(/"([^"]*)"?/g)].map(m => norm(m[1]).replace(/[^\p{L}\p{N}]+/gu, " ").trim()).filter(Boolean);
+  const termos = norm(bruto.replace(/"[^"]*"?/g, " ")).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  return exatos.every(e => d.busca.includes(" " + e + " ")) && termos.every(t => d.busca.includes(t));
+}
+
+// até 3 autores aparecem por inteiro; com mais, mostra 2 e um botão "+ N autores" que abre a lista toda
+const juntaNomes = l => l.length > 1 ? l.slice(0, -1).join(", ") + " & " + l[l.length - 1] : l[0];
+const nomeCartao = d => d.lista.length <= 3 ? esc(juntaNomes(d.lista))
+  : `${esc(d.lista.slice(0, 2).join(", "))} <button type="button" class="mais-autores" data-todos="${esc(juntaNomes(d.lista))}">+ ${d.lista.length - 2} authors</button>`;
+// gravadora · código, como na Discografia do Futebol Brasileiro
+const selo = d => {
+  const cod = d.codigo ? `<span class="disco-cod">${esc(d.codigo)}</span>` : "";
+  const p = [d.gravadora ? esc(d.gravadora) : "", cod].filter(Boolean).join(" · ");
+  return p ? `<p class="disco-sel">${p}</p>` : "";
+};
+// intérpretes: no máximo 2 linhas; o que não cabe vira um botão "+ N intérpretes" que abre a lista toda
+const detInterp = d => {
+  const l = d.interpretes ? d.interpretes.split(" & ") : [];
+  return `<div><dt>Performer</dt><dd class="disco-interp">${esc(l.length ? juntaNomes(l) : "Not listed")}</dd></div>`;
+};
+function cabeUm(d) {
+  const dd = d.el.querySelector(".disco-interp");
+  const l = d.interpretes ? d.interpretes.split(" & ") : [];
+  if (d.el.hidden || dd.dataset.aberto || l.length < 2) return;
+  const max = parseFloat(getComputedStyle(dd).lineHeight) * 2 + 1;
+  dd.textContent = juntaNomes(l);
+  for (let k = l.length - 1; k >= 1 && dd.offsetHeight > max; k--)
+    dd.innerHTML = `${esc(l.slice(0, k).join(", "))} <button type="button" class="mais-autores" data-todos="${esc(juntaNomes(l))}">+ ${l.length - k} performer${l.length - k > 1 ? "s" : ""}</button>`;
+}
+const cabeInterpretes = () => DISCOS.forEach(cabeUm);
+let reajuste;
+addEventListener("resize", () => { cancelAnimationFrame(reajuste); reajuste = requestAnimationFrame(cabeInterpretes); });
+
+DISCOS.forEach(d => {
+  const li = document.createElement("li");
+  li.innerHTML = `<figure class="disco">
+    <div class="disco-img"><div class="disco-capa pol-${parseInt(d.fmt) || 12}" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open the details of ${esc(d.titulo)}, ${esc(d.nome)}"><img class="frente" src="../capas/${d.img}" alt="" loading="lazy"></div></div>
+    <figcaption class="disco-info">
+      <div class="disco-meta"><span class="disco-ano">${d.ano || "undated"}</span><span class="disco-fmt">${d.fmt ? fmtTxt(d.fmt) : ""}</span></div>
+      <p class="disco-jog">${nomeCartao(d)}</p>
+      <p class="disco-tit">${esc(d.titulo)}</p>
+      <dl class="disco-det">${detInterp(d)}</dl>
+      ${selo(d)}
+    </figcaption></figure>`;
+  d.el = li; li.dataset.i = DISCOS.indexOf(d);
+  $("#grid-main").appendChild(li);
+});
+// um clique no cartão (fora dos botões "+ autores") abre a ficha do disco; na capa, Enter/Espaço também
+$("#grid-main").addEventListener("click", e => {
+  if (e.target.closest("button")) return;
+  const li = e.target.closest("#grid-main > li"); if (li) fichaAbre(DISCOS[li.dataset.i], li.querySelector(".disco-capa"));
+});
+$("#grid-main").addEventListener("keydown", e => {
+  const c = e.target.closest(".disco-capa"); if (!c || (e.key !== "Enter" && e.key !== " ")) return;
+  e.preventDefault(); fichaAbre(DISCOS[c.closest("li").dataset.i], c);
+});
+// "+" abre a lista toda e põe um "−" no fim; o "−" volta ao resumo
+$("#grid-main").addEventListener("click", e => {
+  const b = e.target.closest(".mais-autores, .menos-nomes"); if (!b) return;
+  const p = b.parentNode, d = DISCOS[b.closest("li").dataset.i];
+  if (b.classList.contains("mais-autores")) {
+    p.innerHTML = `${esc(b.dataset.todos)} <button type="button" class="menos-nomes" aria-label="Show less">−</button>`;
+    p.dataset.aberto = 1;
+  } else if (p.classList.contains("disco-interp")) { delete p.dataset.aberto; cabeUm(d); }
+  else { p.innerHTML = nomeCartao(d); delete p.dataset.aberto; }
+});
+
+// combo de autores, em ordem alfabética ("Vários autores" no fim)
+const tally = {};
+DISCOS.forEach(d => d.lista.forEach(a => { tally[a] = (tally[a] || 0) + 1; }));
+Object.keys(tally)
+  .sort((a, b) => (a === VARIOS) - (b === VARIOS) || a.localeCompare(b, "pt-BR"))
+  .forEach(p => {
+    const o = document.createElement("option");
+    o.value = p; o.textContent = `${p} (${tally[p]})`;
+    o.dataset.nome = p; o.dataset.n = tally[p];
+    $("#f-pl").appendChild(o);
+  });
+
+// combo de gravadoras, em ordem alfabética
+const gravs = {};
+DISCOS.forEach(d => { if (d.gravadora) gravs[d.gravadora] = (gravs[d.gravadora] || 0) + 1; });
+Object.keys(gravs).sort((a, b) => a.localeCompare(b, "pt-BR")).forEach(g => {
+  const o = document.createElement("option");
+  o.value = g; o.textContent = `${g} (${gravs[g]})`;
+  o.dataset.nome = g; o.dataset.n = gravs[g];
+  $("#f-grav").appendChild(o);
+});
+
+// combo de anos: em ordem cronológica; discos sem ano ficam no fim
+const anoDe = d => d.ano || "sem";
+const anos = {};
+DISCOS.forEach(d => { anos[anoDe(d)] = (anos[anoDe(d)] || 0) + 1; });
+Object.keys(anos)
+  .sort((a, b) => (a === "sem") - (b === "sem") || a.localeCompare(b))
+  .forEach(a => {
+    const o = document.createElement("option");
+    const rot = a === "sem" ? "Undated" : a;
+    o.value = a; o.textContent = `${rot} (${anos[a]})`;
+    o.dataset.nome = rot; o.dataset.n = anos[a];
+    $("#f-ano").appendChild(o);
+  });
+
+// combo do computador, no estilo do brstamps (no celular fica o select nativo)
+const syncs = [];
+let aberto = null;
+function fecha(foco) {
+  if (!aberto) return;
+  const a = aberto; aberto = null;
+  a.painel.hidden = true; a.label.classList.remove("aberto");
+  a.botao.setAttribute("aria-expanded", "false");
+  if (foco) a.botao.focus();
+}
+function combo(sel) {
+  const label = sel.closest("label");
+  label.classList.add("com-combo");
+  const nome = label.querySelector(".rot").textContent;
+  const botao = document.createElement("button");
+  botao.type = "button"; botao.className = "combo-botao";
+  botao.setAttribute("aria-haspopup", "listbox"); botao.setAttribute("aria-expanded", "false");
+  const limpa = document.createElement("button");
+  limpa.type = "button"; limpa.className = "limpa-campo"; limpa.textContent = "×";
+  limpa.setAttribute("aria-label", `Clear ${nome.toLowerCase()}`);
+  const painel = document.createElement("div");
+  painel.className = "combo-painel"; painel.hidden = true;
+  const muitas = sel.options.length > 8;
+  painel.innerHTML = (muitas ? `<input type="search" class="combo-filtro" placeholder="Filter…" aria-label="Filter ${nome.toLowerCase()}" autocomplete="off">` : "")
+    + `<div class="combo-lista" role="listbox" aria-label="${nome}"></div>`;
+  const lista = painel.querySelector(".combo-lista");
+  const filtro = painel.querySelector(".combo-filtro");
+  [...sel.options].filter(o => !o.hidden).forEach(o => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "combo-op"; b.setAttribute("role", "option"); b.dataset.valor = o.value;
+    b.innerHTML = `<span>${esc(o.dataset.nome || o.textContent)}</span>${o.dataset.n ? `<span class="combo-n">${o.dataset.n}</span>` : ""}`;
+    lista.appendChild(b);
+  });
+  const nada = document.createElement("div");
+  nada.className = "combo-nada"; nada.textContent = "No results"; nada.hidden = true;
+  lista.appendChild(nada);
+  if (sel.options[0].value === "all") label.append(botao, limpa, painel); else label.append(botao, painel);
+  const ops = () => [...lista.querySelectorAll(".combo-op:not([hidden]):not(.fora)")];
+  const escolhe = v => { sel.value = v; sel.dispatchEvent(new Event("change")); fecha(true); };
+  const me = {label, botao, painel};
+  function abre() {
+    fecha(false); aberto = me;
+    painel.hidden = false; label.classList.add("aberto"); botao.setAttribute("aria-expanded", "true");
+    if (filtro) { filtro.value = ""; filtra(); filtro.focus(); }
+    else (lista.querySelector('[aria-selected="true"]') || ops()[0]).focus();
+  }
+  function filtra() {
+    const q = filtro.value.trim().toLocaleLowerCase("pt-BR").normalize("NFD").replace(/\p{M}/gu, "");
+    let n = 0;
+    lista.querySelectorAll(".combo-op").forEach(b => {
+      const t = b.textContent.toLocaleLowerCase("pt-BR").normalize("NFD").replace(/\p{M}/gu, "");
+      b.hidden = q && !t.includes(q); if (!b.hidden && !b.classList.contains("fora")) n++;
+    });
+    nada.hidden = n > 0;
+  }
+  // o label não deve repassar cliques do painel para o botão
+  label.addEventListener("click", e => { if (!e.target.closest(".combo-botao")) e.preventDefault(); });
+  botao.addEventListener("click", () => aberto === me ? fecha(false) : abre());
+  limpa.addEventListener("click", () => escolhe("all"));
+  lista.addEventListener("click", e => { const b = e.target.closest(".combo-op"); if (b) escolhe(b.dataset.valor); });
+  if (filtro) filtro.addEventListener("input", filtra);
+  painel.addEventListener("keydown", e => {
+    const l = ops(), i = l.indexOf(document.activeElement);
+    if (e.key === "ArrowDown") { e.preventDefault(); (l[i + 1] || l[0])?.focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); i <= 0 ? (filtro || l[l.length - 1]).focus() : l[i - 1].focus(); }
+    else if (e.key === "Enter" && e.target === filtro && l.length) { e.preventDefault(); escolhe(l[0].dataset.valor); }
+  });
+  botao.addEventListener("keydown", e => { if (e.key === "ArrowDown") { e.preventDefault(); abre(); } });
+  syncs.push(() => {
+    const o = sel.options[sel.selectedIndex];
+    botao.textContent = o.dataset.nome || o.textContent;
+    label.classList.toggle("tem-valor", sel.options[0].value === "all" && sel.value !== "all");
+    // filtros contextuais: some o que não existe com os outros filtros; a contagem acompanha
+    const vale = new Map([...sel.options].map(o => [o.value, o]));
+    lista.querySelectorAll(".combo-op").forEach(b => {
+      b.setAttribute("aria-selected", b.dataset.valor === sel.value);
+      const o = vale.get(b.dataset.valor), n = b.querySelector(".combo-n");
+      b.classList.toggle("fora", !o);
+      if (o && n) n.textContent = o.dataset.n;
+    });
+  });
+}
+if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  combo($("#f-ord")); combo($("#f-ano")); combo($("#f-fmt")); combo($("#f-pl")); combo($("#f-grav"));
+  document.addEventListener("click", e => { if (aberto && !aberto.label.contains(e.target)) fecha(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") fecha(true); });
+}
+
+// ordem: ano (sem data no fim) ou nome do autor; desempate por nome e título
+const cmpTxt = (a, b) => a.localeCompare(b, "pt-BR");
+// ordem padrão: fixa, sorteada uma vez pelo gerador (dados/ordem.json); discos novos entram no fim
+const ORDENS = {
+  padrao:  (a, b) => a.pos - b.pos,
+  antigo:  (a, b) => (!a.ano - !b.ano) || cmpTxt(a.ano || "", b.ano || "") || cmpTxt(a.nome, b.nome) || cmpTxt(a.titulo, b.titulo),
+  recente: (a, b) => (!a.ano - !b.ano) || cmpTxt(b.ano || "", a.ano || "") || cmpTxt(a.nome, b.nome) || cmpTxt(a.titulo, b.titulo),
+  alfa:    (a, b) => cmpTxt(a.nome, b.nome) || cmpTxt(a.ano || "9999", b.ano || "9999") || cmpTxt(a.titulo, b.titulo),
+};
+// filtros contextuais (como no brstamps): cada filtro só oferece o que existe com a busca e os OUTROS
+// filtros aplicados, com a contagem refeita; o valor escolhido fica sempre na lista
+const FILTROS = {
+  ano:  {sel: $("#f-ano"),  de: d => [anoDe(d)]},
+  fmt:  {sel: $("#f-fmt"),  de: d => [d.fmt]},
+  pl:   {sel: $("#f-pl"),   de: d => d.lista},
+  grav: {sel: $("#f-grav"), de: d => d.gravadora ? [d.gravadora] : []},
+};
+Object.values(FILTROS).forEach(f => { f.todas = [...f.sel.options]; });
+const passaFiltro = (d, k) => k === "ano" ? state.ano === "all" || anoDe(d) === state.ano
+  : k === "fmt" ? state.fmt === "all" || d.fmt === state.fmt
+  : k === "pl" ? state.pl === "all" || d.lista.includes(state.pl)
+  : state.grav === "all" || d.gravadora === state.grav;
+function contexto() {
+  const busca = DISCOS.filter(casaBusca);
+  for (const [k, f] of Object.entries(FILTROS)) {
+    const conta = {};
+    busca.forEach(d => { if (Object.keys(FILTROS).every(j => j === k || passaFiltro(d, j))) f.de(d).forEach(v => { conta[v] = (conta[v] || 0) + 1; }); });
+    const ficam = f.todas.filter(o => o.value === "all" || conta[o.value] || o.value === state[k]);
+    ficam.forEach(o => { if (o.dataset.n === undefined) return; o.dataset.n = conta[o.value] || 0; o.textContent = `${o.dataset.nome} (${o.dataset.n})`; });
+    f.sel.replaceChildren(...ficam);
+  }
+}
+function apply() {
+  contexto();
+  [...DISCOS].sort(ORDENS[state.ord]).forEach(d => d.el.parentNode.appendChild(d.el));
+  let n = 0;
+  DISCOS.forEach(d => {
+    const ok = casaBusca(d) && (state.ano === "all" || anoDe(d) === state.ano) && (state.fmt === "all" || d.fmt === state.fmt) && (state.pl === "all" || d.lista.includes(state.pl)) && (state.grav === "all" || d.gravadora === state.grav);
+    d.el.hidden = !ok;
+    if (ok) n++;
+  });
+  $("#sec-main").hidden = !n;
+  $("#empty").hidden = n > 0;
+  $("#total").textContent = n;
+  $("#total-rot").textContent = n === 1 ? "record" : "records";
+  cabeInterpretes();
+  $("#f-ord").value = state.ord;
+  $("#f-ano").value = state.ano;
+  $("#f-fmt").value = state.fmt;
+  $("#f-pl").value = state.pl;
+  $("#f-grav").value = state.grav;
+  syncs.forEach(f => f());
+  const q = new URLSearchParams();
+  if (state.q.trim()) q.set("q", state.q.trim());
+  if (state.ord !== "padrao") q.set("ordem", state.ord);
+  if (state.ano !== "all") q.set("ano", state.ano);
+  if (state.fmt !== "all") q.set("formato", state.fmt.replace('"', ""));
+  if (state.pl !== "all") q.set("autor", state.pl);
+  if (state.grav !== "all") q.set("gravadora", state.grav);
+  history.replaceState(null, "", (q.toString() ? "?" + q : location.pathname) + location.hash);
+}
+
+$("#f-q").addEventListener("input", e => { state.q = e.target.value; apply(); });
+// celular: o texto longo do campo vira só "Buscar"
+{ const c = $("#f-q"), mq = matchMedia("(max-width:640px)"), poe = () => { c.placeholder = mq.matches ? "Search" : c.dataset.ph; }; poe(); mq.addEventListener("change", poe); }
+$("#f-fmt").addEventListener("change", e => { state.fmt = e.target.value; apply(); });
+$("#f-pl").addEventListener("change", e => { state.pl = e.target.value; apply(); });
+$("#f-grav").addEventListener("change", e => { state.grav = e.target.value; apply(); });
+$("#f-ord").addEventListener("change", e => { state.ord = e.target.value; apply(); });
+$("#f-ano").addEventListener("change", e => { state.ano = e.target.value; apply(); });
+
+// filtros vindos da URL (?formato=10&autor=Manuel%20Bandeira)
+const qs = new URLSearchParams(location.search);
+if (qs.get("q")) { state.q = qs.get("q"); $("#f-q").value = state.q; }
+if (ORDENS[qs.get("ordem")]) state.ord = qs.get("ordem");
+if (qs.get("ano") && anos[qs.get("ano")]) state.ano = qs.get("ano");
+if (["7", "10", "12"].includes(qs.get("formato"))) state.fmt = qs.get("formato") + '"';
+if (qs.get("autor") && tally[qs.get("autor")]) state.pl = qs.get("autor");
+if (qs.get("gravadora") && gravs[qs.get("gravadora")]) state.grav = qs.get("gravadora");
+apply();
+
+// ---------- ficha do disco (box), como a do brstamps
+// abre no clique do cartão; a ordem da navegação é a da grade (com a busca, os filtros e a ordem atuais);
+// o link de cada disco é #<código> (e /disco/<código>/ para compartilhar, com a prévia da capa)
+const ficha = document.querySelector("dialog.ficha"), telaDisco = document.querySelector("dialog.tela-disco");
+const fq = s => ficha.querySelector(s);
+const fichaCapa = fq(".ficha-capa");
+let fichaAtual = null, fichaOrigem = null;
+const visiveis = () => [...$("#grid-main").children].filter(li => !li.hidden).map(li => DISCOS[li.dataset.i]);
+const porSlug = Object.fromEntries(DISCOS.map(d => [d.slug, d]));
+const ROT = {"33 1/3": "33⅓"};
+const pol = f => f ? `${parseInt(f)} inches` : "";
+// faixa "3. Título (Crédito)": o crédito final fica mais claro quando é um nome do disco (autor ou intérprete)
+function faixaHtml(l, nomes) {
+  const m = l.match(/^(\d+)\.\s*(.*)$/); if (!m) return "";
+  let t = esc(m[2]);
+  const c = m[2].match(/^(.*\S)\s+\(([^()]+)\)$/);
+  if (c && c[2].split(/\s*(?:&|,|\se\s)\s*/).every(n => nomes.has(norm(n)))) t = `${esc(c[1])} <span class="cred">(${esc(c[2])})</span>`;
+  return `<li><span class="num">${m[1]}</span><span>${t}</span></li>`;
+}
+function faixasHtml(d) {
+  const nomes = new Set([...d.autores, ...(d.interpretes ? d.interpretes.split(" & ") : [])].map(norm));
+  // 2 lados: M = Lado A, N = Lado B; 4 lados: cada coluna já traz "Lado A"/"Lado B" (e C/D)
+  const blocos = [];
+  d.lados.forEach((linhas, i) => {
+    if (!linhas.length) return;
+    if (!/^Lado /.test(linhas[0])) blocos.push({t: "Side " + "AB"[i], f: []});
+    linhas.forEach(l => /^Lado /.test(l) ? blocos.push({t: l.replace(/^Lado /, "Side "), f: []}) : blocos[blocos.length - 1].f.push(l));
+  });
+  const corpo = blocos.filter(b => b.f.length).map(b => `<h3>${esc(b.t)}</h3><ol>${b.f.map(l => faixaHtml(l, nomes)).join("")}</ol>`).join("");
+  return corpo || `<h3>Tracks</h3><p class="sem">Tracks not listed.</p>`;
+}
+const fichaVira = v => {
+  const virado = fichaCapa.classList.toggle("virado", v);
+  if (fichaCapa.classList.contains("tem-verso")) fichaCapa.setAttribute("aria-label", virado ? "Show the front cover" : "Show the back cover");
+  fq('.ficha-thumbs [data-lado="capa"]').setAttribute("aria-pressed", String(!virado));
+  fq('.ficha-thumbs [data-lado="contracapa"]').setAttribute("aria-pressed", String(virado));
+};
+function fichaMostra(d) {
+  fichaAtual = d;
+  compartilha.fecha();
+  fichaCapa.className = `ficha-capa pol-${parseInt(d.fmt) || 12}${d.verso ? " tem-verso" : ""}`;
+  fichaCapa.style.transition = "none";   // próximo disco: a capa volta de frente, sem girar
+  fichaVira(false);
+  fichaCapa.offsetWidth; fichaCapa.style.transition = "";
+  if (d.verso) { fichaCapa.setAttribute("role", "button"); fichaCapa.tabIndex = 0; }
+  else { fichaCapa.removeAttribute("role"); fichaCapa.removeAttribute("tabindex"); fichaCapa.removeAttribute("aria-label"); }
+  const fr = fq(".ficha-capa .frente"), vs = fq(".ficha-capa .verso");
+  fr.src = "../capas/" + d.img; fr.alt = `Front cover of ${d.titulo}`;
+  vs.hidden = !d.verso; if (d.verso) { vs.src = "../capas/" + d.verso; vs.alt = `Back cover of ${d.titulo}`; } else vs.removeAttribute("src");
+  fq(".ficha-img").classList.toggle("com-thumbs", !!d.verso);
+  fq(".ficha-thumbs").hidden = !d.verso;
+  if (d.verso) { fq('.ficha-thumbs [data-lado="capa"] img').src = "../capas/" + d.img; fq('.ficha-thumbs [data-lado="contracapa"] img').src = "../capas/" + d.verso; }
+  fq(".ficha-rotulo").textContent = [[d.gravadora, d.codigo].filter(Boolean).join(" "), d.ano || "undated"].filter(Boolean).join(" · ");
+  fq("#ficha-titulo").textContent = d.titulo;
+  const linhas = [
+    [d.autores.length > 1 ? "Authors" : "Author", juntaNomes(d.lista)],
+    [d.interpretes.includes(" & ") ? "Performers" : "Performer", d.interpretes ? juntaNomes(d.interpretes.split(" & ")) : "Not listed"],
+    ["Label", d.gravadora], ["Catalog no.", d.codigo], ["Year", d.ano || "Undated"],
+    ["Format", pol(d.fmt)], ["Speed", d.rpm ? `${ROT[d.rpm] || d.rpm} rpm` : ""],
+  ].filter(([, v]) => v);
+  fq(".ficha-dados").innerHTML = linhas.map(([k, v]) => `<dt>${esc(k)}</dt><dd${k === "Catalog no." ? ' class="disco-cod"' : ""}>${esc(v)}</dd>`).join("");
+  fq(".ficha-faixas").innerHTML = faixasHtml(d);
+  const o = visiveis(), pos = o.indexOf(d);
+  fq(".ficha-contador").textContent = pos < 0 ? "" : `${pos + 1} of ${o.length}`;
+  fq(".ficha-ant").disabled = pos <= 0;
+  fq(".ficha-prox").disabled = pos < 0 || pos >= o.length - 1;
+  fq(".ficha-conteudo").scrollTop = 0; fq(".ficha-corpo").scrollTop = 0;
+  history.replaceState(null, "", location.pathname + location.search + "#" + d.slug);
+  [o[pos - 1], o[pos + 1]].forEach(x => x && [x.img, x.verso].forEach(f => { if (f) new Image().src = "../capas/" + f; }));   // vizinhos prontos
+}
+function fichaAbre(d, origem) {
+  if (!d) return;
+  fichaOrigem = origem || null;
+  fichaMostra(d);
+  // o foco vai para a própria caixa, não para o primeiro botão (Compartilhar): as setas trocam de disco sem marcar nenhum botão
+  if (!ficha.open) { ficha.showModal(); ficha.focus({preventScroll: true}); }
+}
+function fichaPasso(k) {
+  const o = visiveis(), n = o.indexOf(fichaAtual) + k;
+  if (n >= 0 && n < o.length) fichaMostra(o[n]);
+}
+fichaCapa.addEventListener("click", () => { if (fichaAtual && fichaAtual.verso) fichaVira(); });
+fq(".ficha-thumbs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) fichaVira(b.dataset.lado === "contracapa"); });
+fichaCapa.addEventListener("keydown", e => { if (fichaAtual && fichaAtual.verso && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); fichaVira(); } });
+fq(".ficha-fechar").addEventListener("click", () => ficha.close());
+fq(".ficha-ant").addEventListener("click", () => fichaPasso(-1));
+fq(".ficha-prox").addEventListener("click", () => fichaPasso(1));
+ficha.addEventListener("click", e => { if (e.target === ficha) ficha.close(); });   // clique fora da caixa fecha
+ficha.addEventListener("keydown", e => {
+  if (e.target.closest("input, .compartilha-painel")) return;
+  if (e.key === "ArrowLeft") fichaPasso(-1);
+  if (e.key === "ArrowRight") fichaPasso(1);
+});
+ficha.addEventListener("close", () => {
+  history.replaceState(null, "", location.pathname + location.search);
+  if (fichaOrigem && document.contains(fichaOrigem)) fichaOrigem.focus({preventScroll: true});
+});
+// celular: deslizar o dedo para o lado troca de disco
+let toque = null;
+ficha.addEventListener("touchstart", e => { const t = e.touches[0]; toque = e.touches.length === 1 ? {x: t.clientX, y: t.clientY} : null; }, {passive: true});
+ficha.addEventListener("touchend", e => {
+  if (!toque) return;
+  const t = e.changedTouches[0], dx = t.clientX - toque.x, dy = t.clientY - toque.y; toque = null;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) fichaPasso(dx < 0 ? 1 : -1);
+}, {passive: true});
+// tela cheia: só a capa (ou a contracapa, se estiver virada) e o fechar
+fq(".ficha-tela").addEventListener("click", () => {
+  if (!fichaAtual) return;
+  const verso = fichaCapa.classList.contains("virado") && fichaAtual.verso;
+  const img = telaDisco.querySelector("img");
+  img.src = "../capas/" + (verso ? fichaAtual.verso : fichaAtual.img);
+  img.alt = `${verso ? "Back cover" : "Front cover"} of ${fichaAtual.titulo}`;
+  img.className = `pol-${parseInt(fichaAtual.fmt) || 12}`;
+  telaDisco.showModal();
+});
+telaDisco.querySelector(".tela-fechar").addEventListener("click", () => telaDisco.close());
+telaDisco.addEventListener("click", e => { if (e.target === telaDisco) telaDisco.close(); });
+// compartilhar (como no brstamps): painel do sistema quando existe (celular, Safari); senão, a lista de redes
+const compartilha = (() => {
+  const comp = fq(".compartilha"), botao = comp.querySelector(".ficha-compartilhar"), painel = comp.querySelector(".compartilha-painel");
+  const copiar = comp.querySelector(".compartilha-copiar"), rotulo = copiar.textContent;
+  const abre = sim => { painel.hidden = !sim; botao.setAttribute("aria-expanded", String(sim)); };
+  const dados = () => fichaAtual && {
+    url: new URL(`disco/${fichaAtual.slug}/`, location.href.split(/[?#]/)[0].replace(/[^/]*$/, "")).href,
+    texto: `${fichaAtual.titulo} — ${juntaNomes(fichaAtual.lista)} · Brazilian Literature Discography`,
+    img: new URL("../capas/" + fichaAtual.img, location.href).href,
+  };
+  botao.addEventListener("click", async () => {
+    const d = dados(); if (!d) return;
+    if (navigator.share) { try { await navigator.share({title: d.texto, url: d.url}); } catch (e) {} return; }
+    const u = encodeURIComponent(d.url), t = encodeURIComponent(d.texto);
+    const links = {
+      whatsapp: `https://wa.me/?text=${t}%20${u}`,
+      facebook: `https://www.facebook.com/sharer/sharer.php?u=${u}`,
+      x: `https://x.com/intent/post?text=${t}&url=${u}`,
+      linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${u}`,
+      pinterest: `https://www.pinterest.com/pin/create/button/?url=${u}&media=${encodeURIComponent(d.img)}&description=${t}`,
+      email: `mailto:?subject=${t}&body=${u}`,
+    };
+    painel.querySelectorAll("a[data-rede]").forEach(a => { a.href = links[a.dataset.rede]; });
+    abre(painel.hidden);
+  });
+  copiar.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(dados().url); copiar.textContent = "Link copied"; } catch (e) {}
+    setTimeout(() => { copiar.textContent = rotulo; abre(false); }, 1200);
+  });
+  painel.addEventListener("click", e => { if (e.target.closest("a")) abre(false); });
+  document.addEventListener("click", e => { if (!painel.hidden && !comp.contains(e.target)) abre(false); });
+  comp.addEventListener("keydown", e => { if (e.key === "Escape" && !painel.hidden) { e.preventDefault(); e.stopPropagation(); abre(false); botao.focus(); } });
+  return {fecha: () => abre(false)};
+})();
+// link direto: ...#<código> abre a ficha
+function fichaPeloEndereco() {
+  const d = porSlug[decodeURIComponent(location.hash.slice(1))];
+  if (d && !(ficha.open && d === fichaAtual)) fichaAbre(d, d.el.querySelector(".disco-capa"));
+}
+addEventListener("hashchange", fichaPeloEndereco);
+fichaPeloEndereco();
+
+// tema claro/escuro
+// menu hamburger: fecha ao clicar fora, ao escolher um item ou com Esc
+{ const m = $(".menu-movel");
+  document.addEventListener("click", e => { if (m.open && !m.contains(e.target)) m.open = false; });
+  m.querySelector("nav").addEventListener("click", e => { if (e.target.closest("a")) m.open = false; });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && m.open) { m.open = false; m.querySelector("summary").focus(); } }); }
+// idioma: abre a lista no clique; ao trocar, leva a busca, os filtros e o disco aberto (?…#…)
+{ const c = $(".idioma"), b = c.querySelector(".idioma-botao"), p = c.querySelector(".idioma-painel");
+  const abre = sim => { p.hidden = !sim; b.setAttribute("aria-expanded", String(sim)); };
+  b.addEventListener("click", () => abre(p.hidden));
+  b.addEventListener("keydown", e => { if (e.key === "ArrowDown") { e.preventDefault(); abre(true); p.querySelector("a").focus(); } });
+  p.addEventListener("keydown", e => { const l = [...p.querySelectorAll("a")], i = l.indexOf(document.activeElement);
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); l[(i + (e.key === "ArrowDown" ? 1 : l.length - 1)) % l.length].focus(); } });
+  p.addEventListener("click", e => { const a = e.target.closest("a"); if (a && !a.hasAttribute("aria-current")) { e.preventDefault(); location.href = a.href.split(/[?#]/)[0] + location.search + location.hash; } });
+  document.addEventListener("click", e => { if (!p.hidden && !c.contains(e.target)) abre(false); });
+  c.addEventListener("keydown", e => { if (e.key === "Escape" && !p.hidden) { e.stopPropagation(); abre(false); b.focus(); } }); }
+// quando o título da home passa por baixo do cabeçalho, ele aparece no topo; um clique nele volta ao início
+{ const topo = $(".topo"), h = $(".capa h1"), t = $(".topo-titulo");
+  let pedido = false;
+  const confere = () => { pedido = false; topo.classList.toggle("com-titulo", h.getBoundingClientRect().bottom <= topo.offsetHeight); };
+  addEventListener("scroll", () => { if (!pedido) { pedido = true; requestAnimationFrame(confere); } }, {passive: true});
+  addEventListener("resize", confere); confere();
+  t.addEventListener("click", e => { e.preventDefault(); scrollTo({top: 0, behavior: "smooth"}); }); }
+const tg = $(".tema-btn");
+const isDark = () => (document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+const syncTg = () => tg.setAttribute("aria-pressed", isDark());
+function toggleTheme() {
+  const t = isDark() ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", t);
+  try { localStorage.setItem("ml-theme", t); } catch (e) {}
+  syncTg();
+}
+tg.addEventListener("click", toggleTheme);
+addEventListener("keydown", e => { if ((e.key === "c" || e.key === "C") && !e.metaKey && !e.ctrlKey && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) toggleTheme(); });
+syncTg();
+// Sobre: abre o box; a capa do livro inclina acompanhando o mouse
+const sobre = document.getElementById("sobre");
+const livro = sobre.querySelector(".livro");
+document.getElementById("sobre-abre").addEventListener("click", () => sobre.showModal());
+document.getElementById("sobre-fecha").addEventListener("click", () => sobre.close());
+sobre.addEventListener("click", e => { if (e.target === sobre) sobre.close(); });
+const volta = () => { livro.classList.remove("segue"); livro.style.removeProperty("--ry"); livro.style.removeProperty("--rx"); };
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  // dentro do box a capa acompanha o mouse; fora dele (no fundo escuro) volta de frente
+  sobre.addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") return;
+    const b = sobre.getBoundingClientRect();
+    if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) return volta();
+    const r = livro.getBoundingClientRect();
+    const x = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (b.width / 2)));
+    const y = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (b.height / 2)));
+    livro.classList.add("segue");
+    livro.style.setProperty("--ry", `${(x * 24).toFixed(2)}deg`);
+    livro.style.setProperty("--rx", `${(-y * 16).toFixed(2)}deg`);
+  });
+  sobre.addEventListener("pointerleave", volta);
+  sobre.addEventListener("close", volta);
+}
+</script>
+</body>
+</html>

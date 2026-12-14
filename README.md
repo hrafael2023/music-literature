@@ -11,11 +11,15 @@ outros intérpretes — site irmão do
 - `og/` — imagens de compartilhamento (1200×630): `og/<código>.jpg` para cada disco e `og/site.jpg` para a home.
   Geradas por `python3 scripts/og.py` (precisa do Pillow), que também aponta o og:image das páginas `disco/` para elas —
   rode de novo depois de atualizar `discos.js`, `capas/` e `disco/`.
+- `en/` — a versão em inglês (menu PT/EN no topo, como no brstamps): `en/index.html` é gerado a partir do `index.html` por
+  `python3 scripts/ingles.py` (rode de novo a cada mudança no `index.html`; os textos traduzidos ficam no próprio script) e
+  `en/disco/<código>/` sai do `og.py`, com a prévia em inglês.
 
 ## Versões
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v1.39 | 14/12/2026 | Versão em inglês (en/) e menu PT/EN no topo, como no brstamps; ao trocar de idioma, a busca, os filtros e o disco aberto continuam. Páginas de compartilhamento em inglês (en/disco/) e imagem OG da home em inglês |
 | v1.38 | 14/12/2026 | Imagens de compartilhamento (OG, 1200×630) para cada disco e para a home, como no Música & Futebol; a home ganhou as tags og:/twitter: |
 | v1.37 | 13/12/2026 | Capa de 7" com 200px no computador (76,3% do 12"), 10" proporcional (90,5%); 12" igual |
 | v1.36 | 13/12/2026 | Capas de 7" maiores (80% do 12", antes 70%) e de 10" proporcionais (92%, antes 88%); 12" igual |
