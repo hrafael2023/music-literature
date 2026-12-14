@@ -14,11 +14,13 @@ outros intérpretes — site irmão do
 - `en/` — a versão em inglês (menu PT/EN no topo, como no brstamps): `en/index.html` é gerado a partir do `index.html` por
   `python3 scripts/ingles.py` (rode de novo a cada mudança no `index.html`; os textos traduzidos ficam no próprio script) e
   `en/disco/<código>/` sai do `og.py`, com a prévia em inglês.
+- `.githooks/pre-commit`: a cada commit, gera de novo o `en/index.html` (se o `index.html` mudou) e as imagens OG e páginas `en/disco/` (se `discos.js`, `capas/` ou `disco/` mudaram); ative num clone novo com `git config core.hooksPath .githooks`. As regras para quem edita estão no `CLAUDE.md`.
 
 ## Versões
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v1.40 | 14/12/2026 | Título com gradiente cobrindo a última letra (o “o” final não fica mais cortado); azul do título mais claro no modo escuro. Versão em inglês automática: o commit gera o en/ a partir do português |
 | v1.39 | 14/12/2026 | Versão em inglês (en/) e menu PT/EN no topo, como no brstamps; ao trocar de idioma, a busca, os filtros e o disco aberto continuam. Páginas de compartilhamento em inglês (en/disco/) e imagem OG da home em inglês |
 | v1.38 | 14/12/2026 | Imagens de compartilhamento (OG, 1200×630) para cada disco e para a home, como no Música & Futebol; a home ganhou as tags og:/twitter: |
 | v1.37 | 13/12/2026 | Capa de 7" com 200px no computador (76,3% do 12"), 10" proporcional (90,5%); 12" igual |

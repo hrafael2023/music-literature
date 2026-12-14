@@ -1,0 +1,17 @@
+#!/bin/sh
+# Mantém a versão em inglês em dia: a cada commit, se o index.html mudou, gera de novo en/index.html
+# (scripts/ingles.py); se discos.js, capas/ ou disco/ mudaram, gera de novo as imagens OG e as páginas
+# de compartilhamento em inglês (scripts/og.py). Tudo entra no mesmo commit.
+# Se um texto em português mudou e não tem tradução, o commit para e o ingles.py diz qual.
+# Ativar num clone novo: git config core.hooksPath .githooks
+set -e
+cd "$(git rev-parse --show-toplevel)"
+mudou=$(git diff --cached --name-only)
+if echo "$mudou" | grep -qx 'index.html'; then
+  python3 scripts/ingles.py
+  git add en/index.html
+fi
+if echo "$mudou" | grep -q '^discos\.js$\|^capas/\|^disco/'; then
+  python3 scripts/og.py
+  git add og disco en/disco
+fi
